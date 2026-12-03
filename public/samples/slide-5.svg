@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C0E13"/>
+      <stop offset="100%" stop-color="#141824"/>
+    </linearGradient>
+    <linearGradient id="btn5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B47"/>
+      <stop offset="100%" stop-color="#E54622"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg5)"/>
+
+  <!-- Top Chrome -->
+  <rect x="0" y="0" width="1600" height="64" fill="#0A0C10"/>
+  <line x1="0" y1="64" x2="1600" y2="64" stroke="#222736"/>
+  <circle cx="34" cy="32" r="6" fill="#FF5F56"/>
+  <circle cx="56" cy="32" r="6" fill="#FFBD2E"/>
+  <circle cx="78" cy="32" r="6" fill="#27C93F"/>
+  <rect x="460" y="16" width="680" height="32" rx="8" fill="#141824" stroke="#252B3B"/>
+  <text x="800" y="37" text-anchor="middle" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="13">app.guyde.dev / studio / embed-and-share</text>
+
+  <text x="140" y="140" fill="#FF5A36" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.5">READY TO PUBLISH · EMBED ANYWHERE</text>
+  <text x="140" y="182" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Share &amp; Embed Interactive Player</text>
+  <text x="140" y="216" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="16">Drop into Webflow, Framer, Next.js, Notion, or Mintlify docs with zero bundle bloat.</text>
+
+  <!-- Embed Code Card -->
+  <rect x="140" y="264" width="1320" height="584" rx="20" fill="#111520" stroke="#232A3C"/>
+
+  <!-- Mode Tabs -->
+  <rect x="180" y="302" width="176" height="40" rx="10" fill="#1D2335" stroke="#FF5A36"/>
+  <text x="268" y="327" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Script Embed</text>
+  <rect x="372" y="302" width="176" height="40" rx="10" fill="#151A28" stroke="#252C40"/>
+  <text x="460" y="327" text-anchor="middle" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="14">Responsive Iframe</text>
+  <rect x="564" y="302" width="176" height="40" rx="10" fill="#151A28" stroke="#252C40"/>
+  <text x="652" y="327" text-anchor="middle" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="14">Standalone URL</text>
+
+  <!-- Code Window -->
+  <rect x="180" y="370" width="1240" height="260" rx="14" fill="#090B10" stroke="#202638"/>
+  <text x="216" y="420" fill="#64748B" font-family="ui-monospace, monospace" font-size="15">&lt;!-- Paste anywhere in your landing page or docs --&gt;</text>
+  <text x="216" y="468" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="16">&lt;div <tspan fill="#FFB020">data-guyde-demo</tspan>=<tspan fill="#2DD4BF">"demo"</tspan> <tspan fill="#FFB020">data-guyde-height</tspan>=<tspan fill="#2DD4BF">"620"</tspan>&gt;&lt;/div&gt;</text>
+  <text x="216" y="514" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="16">&lt;script <tspan fill="#FFB020">src</tspan>=<tspan fill="#2DD4BF">"https://demos.yourapp.com/embed.js"</tspan> <tspan fill="#FFB020">async</tspan>&gt;&lt;/script&gt;</text>
+  <text x="216" y="580" fill="#64748B" font-family="ui-monospace, monospace" font-size="14">// Or trigger as a modal from any "Take a Tour" CTA button:</text>
+  <text x="216" y="610" fill="#E2E8F0" font-family="ui-monospace, monospace" font-size="14">window.Guyde.openModal(<tspan fill="#2DD4BF">"demo"</tspan>);</text>
+
+  <!-- Bottom Action Strip with Copy Button at x=74% (1184), y=72% (720) -->
+  <rect x="180" y="668" width="1240" height="106" rx="14" fill="#151B2A" stroke="#252E44"/>
+  <text x="216" y="712" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Standalone Public Link</text>
+  <text x="216" y="744" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="15">https://demos.yourapp.com/d/demo</text>
+
+  <rect x="1080" y="694" width="212" height="54" rx="12" fill="url(#btn5)"/>
+  <text x="1186" y="727" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Copy Embed Code</text>
+
+  <rect x="1308" y="694" width="84" height="54" rx="12" fill="#1E2538" stroke="#2E3750"/>
+  <text x="1350" y="727" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Open ↗</text>
+</svg>

@@ -1,0 +1,41 @@
+services:
+  guyde:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: guyde
+    ports:
+      - "${PORT:-3103}:3103"
+    environment:
+      PORT: "3103"
+      NEXT_PUBLIC_APP_URL: "${NEXT_PUBLIC_APP_URL:-http://localhost:3103}"
+      GUYDE_DB_PATH: "/app/data/guyde.db"
+      GUYDE_UPLOAD_DIR: "/app/data/uploads"
+      GUYDE_API_TOKEN: "${GUYDE_API_TOKEN:-guyde_dev_change_me_in_production}"
+      GUYDE_SESSION_SECRET: "${GUYDE_SESSION_SECRET:-change-this-to-a-32-byte-random-secret}"
+      GUYDE_STUDIO_PASSWORD: "${GUYDE_STUDIO_PASSWORD:-}"
+      GUYDE_LICENSE_KEY: "${GUYDE_LICENSE_KEY:-}"
+    volumes:
+      - guyde_data:/app/data
+    restart: unless-stopped
+
+  # Optional PostgreSQL service for production multi-instance deployments
+  # Start with: docker compose --profile postgres up -d
+  postgres:
+    image: postgres:16-alpine
+    container_name: guyde-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-guyde}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-guyde}"
+      POSTGRES_DB: "${POSTGRES_DB:-guyde}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - guyde_pg:/var/lib/postgresql/data
+      - ./db/schema.postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    restart: unless-stopped
+
+volumes:
+  guyde_data:
+  guyde_pg:

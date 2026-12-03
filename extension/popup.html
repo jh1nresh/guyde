@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guyde Capture</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="header">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>Guyde Capture</span>
+        </div>
+        <span id="status-pill" class="pill">Idle</span>
+      </header>
+
+      <section class="fields">
+        <label class="field">
+          <span>Guyde Server URL</span>
+          <input id="server-url" type="url" placeholder="http://localhost:3103" />
+        </label>
+
+        <label class="field">
+          <span>API Token (Studio → Embed)</span>
+          <input id="api-token" type="password" placeholder="guyde_tok_..." />
+        </label>
+
+        <label class="field">
+          <span>Demo Title</span>
+          <input id="demo-title" type="text" placeholder="Onboarding Walkthrough" />
+        </label>
+      </section>
+
+      <section class="counter-bar">
+        <div>
+          <strong id="step-count">0</strong>
+          <span>captured steps</span>
+        </div>
+        <div class="mini-actions">
+          <button id="undo-btn" type="button" class="btn-ghost">Undo</button>
+          <button id="clear-btn" type="button" class="btn-ghost">Clear</button>
+        </div>
+      </section>
+
+      <div id="step-list" class="step-list"></div>
+
+      <section class="actions">
+        <button id="toggle-record-btn" type="button" class="btn-primary">
+          Start Recording
+        </button>
+        <button id="upload-btn" type="button" class="btn-secondary">
+          Upload to Guyde Studio
+        </button>
+      </section>
+
+      <p id="feedback" class="feedback"></p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

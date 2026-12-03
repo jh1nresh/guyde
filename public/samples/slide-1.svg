@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131722"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF5A36" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B47"/>
+      <stop offset="100%" stop-color="#E54622"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg1)"/>
+
+  <!-- Top Browser / App Bar -->
+  <rect x="0" y="0" width="1600" height="64" fill="#0A0C10"/>
+  <line x1="0" y1="64" x2="1600" y2="64" stroke="#222736" stroke-width="1"/>
+  <circle cx="34" cy="32" r="6" fill="#FF5F56"/>
+  <circle cx="56" cy="32" r="6" fill="#FFBD2E"/>
+  <circle cx="78" cy="32" r="6" fill="#27C93F"/>
+  <rect x="460" y="16" width="680" height="32" rx="8" fill="#141824" stroke="#252B3B"/>
+  <text x="800" y="37" text-anchor="middle" fill="#8C95AD" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">app.kestrel.cloud / prod-us / pipelines</text>
+
+  <!-- Left Sidebar -->
+  <rect x="0" y="64" width="248" height="936" fill="#0B0D12"/>
+  <line x1="248" y1="64" x2="248" y2="1000" stroke="#1E2331" stroke-width="1"/>
+  <rect x="24" y="92" width="32" height="32" rx="8" fill="#FF5A36"/>
+  <path d="M35 100 L45 108 L35 116" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="114" fill="#F4F6FB" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Kestrel Cloud</text>
+
+  <!-- Sidebar Nav Items -->
+  <rect x="16" y="152" width="216" height="40" rx="8" fill="#181D2B"/>
+  <circle cx="38" cy="172" r="4" fill="#FF5A36"/>
+  <text x="54" y="177" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Edge Pipelines</text>
+  <text x="54" y="225" fill="#7B849C" font-family="system-ui, sans-serif" font-size="14">Deployments</text>
+  <text x="54" y="269" fill="#7B849C" font-family="system-ui, sans-serif" font-size="14">Global Regions</text>
+  <text x="54" y="313" fill="#7B849C" font-family="system-ui, sans-serif" font-size="14">Telemetry &amp; Logs</text>
+  <text x="54" y="357" fill="#7B849C" font-family="system-ui, sans-serif" font-size="14">API Keys</text>
+  <text x="54" y="401" fill="#7B849C" font-family="system-ui, sans-serif" font-size="14">Billing &amp; Usage</text>
+
+  <!-- Workspace Status Card -->
+  <rect x="20" y="886" width="208" height="84" rx="12" fill="#121622" stroke="#22283A"/>
+  <circle cx="40" cy="912" r="5" fill="#2DD4BF"/>
+  <text x="54" y="917" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">34 Edge PoPs Healthy</text>
+  <text x="36" y="946" fill="#7B849C" font-family="ui-monospace, monospace" font-size="12">p99 latency · 18.4 ms</text>
+
+  <!-- Main Header -->
+  <text x="296" y="142" fill="#7B849C" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.5">PRODUCTION WORKSPACE</text>
+  <text x="296" y="182" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="32" font-weight="700">Edge Pipelines</text>
+
+  <!-- Target Button at x=82% (1312), y=16% (160) -->
+  <rect x="1210" y="136" width="212" height="48" rx="10" fill="url(#btnGrad)"/>
+  <text x="1316" y="166" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">+ New Pipeline</text>
+  <rect x="1084" y="136" width="112" height="48" rx="10" fill="#161B28" stroke="#283044"/>
+  <text x="1140" y="165" text-anchor="middle" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="14" font-weight="500">CLI Docs</text>
+
+  <!-- KPI Cards Row -->
+  <g>
+    <rect x="296" y="224" width="268" height="124" rx="14" fill="#111520" stroke="#222839"/>
+    <text x="322" y="258" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="13">Requests / 24h</text>
+    <text x="322" y="302" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="700">14.8M</text>
+    <text x="322" y="328" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12">+18.4% vs last week</text>
+
+    <rect x="588" y="224" width="268" height="124" rx="14" fill="#111520" stroke="#222839"/>
+    <text x="614" y="258" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="13">Global Cache Hit</text>
+    <text x="614" y="302" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="700">98.7%</text>
+    <text x="614" y="328" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12">Zero cold starts</text>
+
+    <rect x="880" y="224" width="268" height="124" rx="14" fill="#111520" stroke="#222839"/>
+    <text x="906" y="258" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="13">Median Deploy Time</text>
+    <text x="906" y="302" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="700">11.2s</text>
+    <text x="906" y="328" fill="#FFB020" font-family="ui-monospace, monospace" font-size="12">Instant atomic rollback</text>
+
+    <rect x="1172" y="224" width="250" height="124" rx="14" fill="#111520" stroke="#222839"/>
+    <text x="1198" y="258" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="13">Error Rate</text>
+    <text x="1198" y="302" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="32" font-weight="700">0.01%</text>
+    <text x="1198" y="328" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="12">SLA 99.99% met</text>
+  </g>
+
+  <!-- Traffic Graph Panel -->
+  <rect x="296" y="376" width="1126" height="296" rx="16" fill="#111520" stroke="#222839"/>
+  <text x="328" y="416" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Edge Throughput (Requests / sec)</text>
+  <text x="1390" y="416" text-anchor="end" fill="#7B849C" font-family="ui-monospace, monospace" font-size="12">Last 24 hours · 5m buckets</text>
+  <line x1="328" y1="470" x2="1390" y2="470" stroke="#1D2232" stroke-dasharray="4 4"/>
+  <line x1="328" y1="535" x2="1390" y2="535" stroke="#1D2232" stroke-dasharray="4 4"/>
+  <line x1="328" y1="600" x2="1390" y2="600" stroke="#1D2232" stroke-dasharray="4 4"/>
+  <path d="M328 590 C420 570, 480 510, 560 520 C640 530, 710 460, 810 475 C910 490, 990 435, 1090 455 C1190 475, 1290 418, 1390 426 L1390 638 L328 638 Z" fill="url(#chartFill)"/>
+  <path d="M328 590 C420 570, 480 510, 560 520 C640 530, 710 460, 810 475 C910 490, 990 435, 1090 455 C1190 475, 1290 418, 1390 426" stroke="#FF5A36" stroke-width="3" fill="none"/>
+
+  <!-- Active Pipelines Table -->
+  <rect x="296" y="700" width="1126" height="252" rx="16" fill="#111520" stroke="#222839"/>
+  <text x="328" y="740" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Active Pipelines</text>
+  <line x1="296" y1="764" x2="1422" y2="764" stroke="#1E2434"/>
+
+  <circle cx="338" cy="806" r="5" fill="#2DD4BF"/>
+  <text x="358" y="811" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="600">api-gateway-prod</text>
+  <text x="640" y="811" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="13">main · 4a9c2f1</text>
+  <text x="920" y="811" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">34 regions</text>
+  <text x="1390" y="811" text-anchor="end" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="13">Healthy · 14ms</text>
+
+  <line x1="328" y1="836" x2="1390" y2="836" stroke="#1A2030"/>
+  <circle cx="338" cy="868" r="5" fill="#2DD4BF"/>
+  <text x="358" y="873" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="600">checkout-edge-worker</text>
+  <text x="640" y="873" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="13">main · 8d21be0</text>
+  <text x="920" y="873" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">18 regions</text>
+  <text x="1390" y="873" text-anchor="end" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="13">Healthy · 19ms</text>
+
+  <line x1="328" y1="898" x2="1390" y2="898" stroke="#1A2030"/>
+  <circle cx="338" cy="926" r="5" fill="#FFB020"/>
+  <text x="358" y="931" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="600">docs-search-indexer</text>
+  <text x="640" y="931" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="13">staging · e1204a9</text>
+  <text x="920" y="931" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">6 regions</text>
+  <text x="1390" y="931" text-anchor="end" fill="#FFB020" font-family="ui-monospace, monospace" font-size="13">Syncing</text>
+</svg>

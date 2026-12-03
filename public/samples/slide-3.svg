@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1600" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C0E13"/>
+      <stop offset="100%" stop-color="#121723"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5A36" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF5A36" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg3)"/>
+
+  <!-- Top Chrome -->
+  <rect x="0" y="0" width="1600" height="64" fill="#0A0C10"/>
+  <line x1="0" y1="64" x2="1600" y2="64" stroke="#222736"/>
+  <circle cx="34" cy="32" r="6" fill="#FF5F56"/>
+  <circle cx="56" cy="32" r="6" fill="#FFBD2E"/>
+  <circle cx="78" cy="32" r="6" fill="#27C93F"/>
+  <rect x="460" y="16" width="680" height="32" rx="8" fill="#141824" stroke="#252B3B"/>
+  <text x="800" y="37" text-anchor="middle" fill="#8C95AD" font-family="ui-monospace, monospace" font-size="13">app.kestrel.cloud / storefront-next / regions</text>
+
+  <text x="120" y="136" fill="#FF5A36" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.5">STEP 2 OF 3 · GLOBAL ROUTING</text>
+  <text x="120" y="178" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">Edge Region Topology</text>
+  <text x="120" y="212" fill="#8C95AD" font-family="system-ui, sans-serif" font-size="16">Pin compute close to your customers with zero-downtime Anycast failover.</text>
+
+  <!-- Map Canvas -->
+  <rect x="120" y="256" width="1360" height="656" rx="20" fill="#10141F" stroke="#22283A"/>
+
+  <!-- Subtle Dot Grid -->
+  <g stroke="#1C2334" stroke-width="1">
+    <line x1="120" y1="360" x2="1480" y2="360"/>
+    <line x1="120" y1="464" x2="1480" y2="464"/>
+    <line x1="120" y1="568" x2="1480" y2="568"/>
+    <line x1="120" y1="672" x2="1480" y2="672"/>
+    <line x1="120" y1="776" x2="1480" y2="776"/>
+    <line x1="360" y1="256" x2="360" y2="912"/>
+    <line x1="600" y1="256" x2="600" y2="912"/>
+    <line x1="840" y1="256" x2="840" y2="912"/>
+    <line x1="1080" y1="256" x2="1080" y2="912"/>
+    <line x1="1320" y1="256" x2="1320" y2="912"/>
+  </g>
+
+  <!-- Connection Arcs -->
+  <path d="M350 480 Q680 340 1024 520" stroke="#FF5A36" stroke-width="2.5" stroke-dasharray="8 6" fill="none" opacity="0.8"/>
+  <path d="M510 560 Q780 650 1024 520" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.7"/>
+  <path d="M1024 520 Q1190 420 1310 610" stroke="#FFB020" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="0.8"/>
+
+  <!-- Node 1: US-West -->
+  <circle cx="350" cy="480" r="10" fill="#2DD4BF"/>
+  <rect x="240" y="502" width="220" height="68" rx="12" fill="#161C2C" stroke="#27324A"/>
+  <text x="260" y="530" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">sfo-1 · San Francisco</text>
+  <text x="260" y="554" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12">Primary · 9ms RTT</text>
+
+  <!-- Node 2: US-East -->
+  <circle cx="510" cy="560" r="10" fill="#2DD4BF"/>
+  <rect x="400" y="582" width="220" height="68" rx="12" fill="#161C2C" stroke="#27324A"/>
+  <text x="420" y="610" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">iad-1 · Ashburn</text>
+  <text x="420" y="634" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12">Active · 12ms RTT</text>
+
+  <!-- TARGET NODE at x=64% (1024), y=52% (520) -->
+  <circle cx="1024" cy="520" r="96" fill="url(#glow3)"/>
+  <circle cx="1024" cy="520" r="14" fill="#FF5A36"/>
+  <rect x="896" y="420" width="256" height="82" rx="14" fill="#1D2234" stroke="#FF5A36" stroke-width="2"/>
+  <text x="920" y="452" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">fra-1 · Frankfurt EU</text>
+  <text x="920" y="478" fill="#FF8F75" font-family="ui-monospace, monospace" font-size="12">Enable Read-Replica · 14ms</text>
+
+  <!-- Node 4: Tokyo -->
+  <circle cx="1310" cy="610" r="10" fill="#FFB020"/>
+  <rect x="1200" y="632" width="220" height="68" rx="12" fill="#161C2C" stroke="#27324A"/>
+  <text x="1220" y="660" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">nrt-1 · Tokyo APAC</text>
+  <text x="1220" y="684" fill="#FFB020" font-family="ui-monospace, monospace" font-size="12">Standby · 21ms RTT</text>
+
+  <!-- Bottom Action Bar -->
+  <rect x="156" y="810" width="1288" height="72" rx="14" fill="#141926" stroke="#242C40"/>
+  <text x="188" y="852" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="15">Selected topology: <tspan fill="#FFFFFF" font-weight="700">3 active regions · Automatic EU failover</tspan></text>
+  <rect x="1224" y="824" width="196" height="44" rx="10" fill="#FF5A36"/>
+  <text x="1322" y="851" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Deploy to Edge →</text>
+</svg>
