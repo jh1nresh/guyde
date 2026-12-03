@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     iframe.style.height = (height || 620) + "px";
     iframe.style.border = "0";
     iframe.style.borderRadius = "14px";
-    iframe.style.background = "#0A0A0C";
+    iframe.style.background = "#0B0D14";
     iframe.style.boxShadow = "0 24px 60px -16px rgba(0,0,0,0.45)";
     iframe.setAttribute("data-guyde-iframe", slug);
     return iframe;

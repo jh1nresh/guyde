@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS demos (
   slug TEXT NOT NULL UNIQUE,
   title TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
-  accent_color TEXT NOT NULL DEFAULT '#FF5A36',
+  accent_color TEXT NOT NULL DEFAULT '#38BDF8',
   show_watermark BOOLEAN NOT NULL DEFAULT TRUE,
   cta_title TEXT NOT NULL DEFAULT '',
   cta_description TEXT NOT NULL DEFAULT '',

@@ -2,6 +2,10 @@
 
 **Open-source interactive product demos without the $42/seat tax.**
 
+![Guyde Landing & Interactive Demo](./docs/landing-unslop.png)
+
+![Guyde Visual Hotspot Studio](./docs/studio-unslop.png)
+
 Guyde is a self-hosted alternative to **Supademo**, **Arcade.software**, and **Navattic**. Capture live browser clicks with our Manifest V3 Chrome extension, craft smooth pan-and-zoom hotspot walkthroughs in a visual studio, embed anywhere with one snippet, and own 100% of your step-by-step funnel analytics in SQLite or PostgreSQL.
 
 ---

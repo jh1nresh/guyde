@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Guyde — Open-Source Interactive Product Demos",
+  title: "Guyde — Interactive Product Demo Studio",
   description:
-    "Self-hosted Supademo & Arcade alternative. Capture clickable walkthroughs with the Chrome extension, craft hotspot zoom steps in Studio, embed anywhere, and own your funnel analytics.",
+    "Self-hosted Supademo and Arcade alternative. Capture clickable walkthroughs with the Chrome extension, craft hotspot zoom steps in Studio, embed anywhere, and keep your funnel analytics.",
 };
 
 export default function RootLayout({
@@ -13,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#0A0A0C] text-[#F5F5F7] selection:bg-[#FF5A36]/30 selection:text-white">
+    <html lang="en" className={`dark ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen bg-[#0B0D14] font-sans text-[#EEF0F5] antialiased selection:bg-[#38BDF8]/25 selection:text-[#EEF0F5]">
         {children}
       </body>
     </html>

@@ -8,11 +8,9 @@ import {
   Crosshair,
   Database,
   ExternalLink,
-  GitBranch,
   Layers,
   Play,
   ShieldCheck,
-  Sparkles,
   Terminal,
   X,
 } from "lucide-react";
@@ -25,15 +23,15 @@ export const dynamic = "force-dynamic";
 
 const COMPARISON_ROWS = [
   {
-    feature: "Pricing Model",
-    guydeSelf: "Free forever (AGPL-3.0)",
+    feature: "Pricing model",
+    guydeSelf: "$0 / forever (AGPL-3.0)",
     guydeCloud: "$25 / mo flat",
     supademo: "$36 / seat / mo",
     arcade: "$42 / seat / mo",
     navattic: "$500 / mo+",
   },
   {
-    feature: "5-Seat Team Annual Cost",
+    feature: "5-seat team annual cost",
     guydeSelf: "$0 / yr",
     guydeCloud: "$300 / yr",
     supademo: "$2,160 / yr",
@@ -41,7 +39,7 @@ const COMPARISON_ROWS = [
     navattic: "$6,000+ / yr",
   },
   {
-    feature: "Interactive Hotspot + Zoom Studio",
+    feature: "Interactive hotspot and zoom studio",
     guydeSelf: true,
     guydeCloud: true,
     supademo: true,
@@ -49,7 +47,7 @@ const COMPARISON_ROWS = [
     navattic: true,
   },
   {
-    feature: "Manifest V3 Chrome Capture",
+    feature: "Manifest V3 Chrome capture",
     guydeSelf: true,
     guydeCloud: true,
     supademo: true,
@@ -57,7 +55,7 @@ const COMPARISON_ROWS = [
     navattic: true,
   },
   {
-    feature: "Self-Host with SQLite / Postgres",
+    feature: "Self-host with SQLite or Postgres",
     guydeSelf: true,
     guydeCloud: true,
     supademo: false,
@@ -65,7 +63,7 @@ const COMPARISON_ROWS = [
     navattic: false,
   },
   {
-    feature: "Own Raw Funnel Analytics",
+    feature: "Own raw funnel analytics",
     guydeSelf: true,
     guydeCloud: true,
     supademo: false,
@@ -73,7 +71,7 @@ const COMPARISON_ROWS = [
     navattic: false,
   },
   {
-    feature: "Remove Watermark & Custom Domains",
+    feature: "Remove watermark and custom domains",
     guydeSelf: "ee/ license",
     guydeCloud: true,
     supademo: "Paid tier",
@@ -86,211 +84,266 @@ function renderCell(value: string | boolean, highlight = false) {
   if (typeof value === "boolean") {
     return value ? (
       <Check
-        className={`mx-auto h-4 w-4 ${highlight ? "text-[#FF5A36]" : "text-emerald-400"}`}
+        className={`mx-auto h-4 w-4 ${highlight ? "text-[#4CC38A]" : "text-[#7A8296]"}`}
+        strokeWidth={1.5}
       />
     ) : (
-      <X className="mx-auto h-4 w-4 text-[#525262]" />
+      <X className="mx-auto h-4 w-4 text-[#7A8296]/50" strokeWidth={1.5} />
     );
   }
   return (
-    <span className={highlight ? "font-semibold text-white" : "text-[#A6A6B6]"}>
+    <span
+      className={`font-mono text-[13px] tabular-nums ${
+        highlight ? "font-medium text-[#EEF0F5]" : "text-[#A3A9B8]"
+      }`}
+    >
       {value}
     </span>
   );
 }
 
 export default function LandingPage() {
-  const flagshipDemo = getDemoBySlug("demo") ?? (() => {
-    const first = listDemos()[0];
-    return first ? getDemoBySlug(first.slug) : null;
-  })();
+  const flagshipDemo =
+    getDemoBySlug("demo") ??
+    (() => {
+      const first = listDemos()[0];
+      return first ? getDemoBySlug(first.slug) : null;
+    })();
 
   const dockerQuickstart = `git clone https://github.com/jh1nresh/guyde.git && cd guyde
 docker compose up -d
 # Studio & Player live at http://localhost:3103`;
 
   return (
-    <div className="min-h-screen bg-[#0A0A0C] text-[#F5F5F7]">
-      {/* Sticky Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#0A0A0C]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Link href="/" className="transition hover:opacity-90">
-            <GuydeLogo size={26} />
+    <div className="min-h-screen bg-[#0B0D14] text-[#EEF0F5]">
+      {/* Quiet Sticky Navigation */}
+      <header className="sticky top-0 z-40 border-b border-[rgba(238,240,245,0.08)] bg-[#0B0D14]/88 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+          <Link
+            href="/"
+            className="transition-opacity duration-150 hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50 rounded-md"
+          >
+            <GuydeLogo size={20} />
           </Link>
 
-          <nav className="hidden items-center gap-7 text-xs font-medium text-[#9A9AA8] md:flex">
-            <a href="#live-demo" className="transition hover:text-white">
-              Live Demo
+          <nav className="hidden items-center gap-6 text-[14px] font-normal text-[#A3A9B8] md:flex">
+            <a
+              href="#live-demo"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
+              Live demo
             </a>
-            <a href="#features" className="transition hover:text-white">
+            <a
+              href="#features"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
               Capabilities
             </a>
-            <a href="#compare" className="transition hover:text-white">
+            <a
+              href="#compare"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
               Compare
             </a>
-            <a href="#pricing" className="transition hover:text-white">
+            <a
+              href="#pricing"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
               Pricing
             </a>
-            <a href="#self-host" className="transition hover:text-white">
-              Self-Host
+            <a
+              href="#self-host"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
+              Self-host
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-5">
             <a
               href="https://github.com/jh1nresh/guyde"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-[#D2D2DE] transition hover:border-white/20 hover:text-white"
+              className="hidden text-[14px] font-normal text-[#A3A9B8] transition-colors duration-150 hover:text-[#EEF0F5] sm:inline"
             >
-              <GitBranch className="h-3.5 w-3.5 text-[#9A9AA8]" />
               GitHub
             </a>
             <Link
               href="/studio"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#FF5A36] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_24px_rgba(255,90,54,0.35)] transition hover:brightness-110"
+              className="inline-flex h-[34px] items-center gap-2 rounded-[8px] bg-[#EEF0F5] px-4 text-[13px] font-medium text-[#07080D] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50"
             >
-              Open Studio
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Open Studio</span>
             </Link>
           </div>
         </div>
       </header>
 
-      {/* Hero + Live Embedded Guyde Demo */}
-      <section className="relative overflow-hidden border-b border-white/[0.06] bg-studio-grid">
-        {/* Warm Subtle Ambient Glow */}
+      {/* Scene Hero + Rising Live Interactive Guyde Window */}
+      <section className="relative overflow-hidden border-b border-[rgba(238,240,245,0.08)] bg-[#0B0D14]">
+        {/* Full-bleed optical prism scene positioned upper-right, seamlessly blended into Ink Dark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[780px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
-          style={{
-            background: "radial-gradient(circle, #FF5A36 0%, rgba(255,176,32,0.18) 55%, transparent 100%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-x-0 top-0 h-[640px] sm:h-[740px] select-none overflow-hidden"
+        >
+          <img
+            src="/images/hero-scene.jpg"
+            alt=""
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[74%_26%]"
+          />
+          {/* Left-to-right calm reading bed for left-aligned editorial headline */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #0B0D14 0%, rgba(11,13,20,0.92) 32%, rgba(11,13,20,0.42) 56%, rgba(11,13,20,0.06) 80%, rgba(11,13,20,0.38) 100%)",
+            }}
+          />
+          {/* Bottom & top seamless fade into #0B0D14 */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(11,13,20,0.38) 0%, rgba(11,13,20,0) 16%, rgba(11,13,20,0.12) 52%, rgba(11,13,20,0.84) 82%, #0B0D14 100%)",
+            }}
+          />
+        </div>
 
-        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:pt-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#14141A]/90 px-3.5 py-1 text-xs text-[#C8C8D6]">
-              <span className="h-2 w-2 rounded-full bg-[#FF5A36]" />
-              Open-Source Supademo &amp; Arcade Alternative · AGPL-3.0
-            </div>
-
-            <h1 className="text-4xl font-bold tracking-[-0.035em] text-white sm:text-6xl sm:leading-[1.05]">
-              Interactive product demos without the{" "}
-              <span className="text-[#FF5A36]">$42/seat tax.</span>
+        <div className="relative mx-auto max-w-[1200px] px-6 pb-20 pt-24 sm:pt-28">
+          {/* Left-aligned editorial hero block */}
+          <div className="guyde-enter max-w-[620px] text-left">
+            <h1 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] text-[#EEF0F5] sm:text-[60px]">
+              Interactive product demos without the $42/seat tax
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#9D9DAD] sm:text-lg">
-              Capture real browser clicks with our Manifest V3 Chrome extension, craft
-              smooth pan-and-zoom hotspot walkthroughs in Studio, embed with one snippet,
-              and keep 100% of your step-funnel analytics in SQLite or Postgres.
+            <p className="mt-6 max-w-[36rem] text-[18px] font-normal leading-[28px] text-[#A3A9B8]">
+              Capture live browser clicks with our Manifest V3 Chrome extension, compose
+              smooth pan-and-zoom hotspot steps in Studio, embed with one snippet, and keep
+              every step-funnel event in SQLite or Postgres.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/studio"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_36px_-8px_rgba(255,90,54,0.65)] transition hover:brightness-110"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-[#EEF0F5] px-5 text-[14px] font-medium text-[#07080D] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50"
               >
-                Launch Visual Studio
-                <ArrowRight className="h-4 w-4" />
+                <span>Open Visual Studio</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/d/demo"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-[#14141A] px-5 py-3 text-sm font-medium text-[#E5E5EC] transition hover:border-white/25 hover:bg-[#1B1B23]"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-[rgba(238,240,245,0.12)] bg-[#1A1E28]/90 px-5 text-[14px] font-medium text-[#EEF0F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(238,240,245,0.22)] hover:bg-[#222736] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50"
               >
-                <Play className="h-4 w-4 text-[#FF5A36]" />
-                Standalone Player (/d/demo)
+                <Play className="h-4 w-4 text-[#A3A9B8]" strokeWidth={1.5} />
+                <span>Standalone player</span>
               </Link>
             </div>
           </div>
 
-          {/* Live Interactive Product Demo Built With Guyde */}
-          <div id="live-demo" className="mx-auto mt-12 max-w-5xl">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#9A9AA8]">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#FF5A36]" />
-                Live Interactive Demo — Click the pulsing pin to try Guyde right now
+          {/* Real Clickable Guyde Window Rising Cleanly from the Bottom */}
+          <div id="live-demo" className="mt-16 sm:mt-20">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#A3A9B8]">
+                <span className="font-medium text-[#EEF0F5]">Interactive walkthrough</span>
+                <span className="text-[#7A8296]">·</span>
+                <span className="text-[#7A8296]">Click the optical pin or step with</span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="guyde-keycap">←</kbd>
+                  <kbd className="guyde-keycap">→</kbd>
+                  <kbd className="guyde-keycap">Esc</kbd>
+                </span>
               </div>
               <Link
                 href="/studio"
-                className="inline-flex items-center gap-1 font-mono text-[11px] text-[#FF7B5C] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-normal text-[#A3A9B8] transition-colors duration-150 hover:text-[#EEF0F5]"
               >
-                Edit this exact demo in Studio
-                <ExternalLink className="h-3 w-3" />
+                <span>Edit this demo in Studio</span>
+                <ExternalLink className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
               </Link>
             </div>
 
-            {flagshipDemo && <DemoPlayer demo={flagshipDemo} trackAnalytics={true} />}
+            {flagshipDemo && (
+              <DemoPlayer demo={flagshipDemo} trackAnalytics={true} tone="ink" />
+            )}
           </div>
         </div>
       </section>
 
-      {/* 4-Card Capabilities Bento */}
-      <section id="features" className="mx-auto max-w-6xl px-5 py-20">
+      {/* Capabilities — Varied 12-Column Editorial Rhythm */}
+      <section id="features" className="mx-auto max-w-[1200px] px-6 py-24">
         <div className="mb-12 max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#FF5A36]">
-            Built For Product &amp; DevRel Teams
+          <p className="text-[13px] font-normal text-[#7A8296]">
+            Built for product and DevRel teams
           </p>
-          <h2 className="mt-2.5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Everything you pay $2,500/yr for — in one self-hosted Next.js app.
+          <h2 className="mt-3 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EEF0F5] sm:text-[36px]">
+            Everything you pay $2,500/yr for, in one self-hosted Next.js app
           </h2>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111116] p-6 transition hover:border-white/15">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF5A36]/30 bg-[#FF5A36]/10 text-[#FF5A36]">
-              <Crosshair className="h-5 w-5" />
+        <div className="grid gap-4 md:grid-cols-12">
+          <div className="rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-6 md:col-span-7">
+            <div className="flex items-center justify-between">
+              <Crosshair className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+              <span className="font-mono text-[12px] tabular-nums text-[#7A8296]">
+                1.0x – 3.0x optical zoom
+              </span>
             </div>
-            <h3 className="text-lg font-semibold text-white">
-              Click-to-Place Hotspot &amp; Smooth Zoom Studio
+            <h3 className="mt-5 text-[16px] font-medium leading-6 text-[#EEF0F5]">
+              Click-to-place hotspot and zoom studio
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#9A9AA8]">
-              Upload PNG, JPEG, or WebP product captures, click or drag directly on the
-              canvas to pin exact <code className="text-white">(x%, y%)</code> coordinates,
-              dial in 1.0x–3.0x camera zoom, and auto-position crisp unscaled tooltips.
+            <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#A3A9B8]">
+              Upload PNG, JPEG, or WebP captures, click or drag directly on the canvas to pin
+              exact <code className="font-mono text-[13px] text-[#EEF0F5]">(x%, y%)</code>{" "}
+              coordinates, dial in smooth camera zoom, and auto-anchor sharp unscaled tooltips.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111116] p-6 transition hover:border-white/15">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFB020]/30 bg-[#FFB020]/10 text-[#FFB020]">
-              <Chrome className="h-5 w-5" />
+          <div className="rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-6 md:col-span-5">
+            <div className="flex items-center justify-between">
+              <Chrome className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+              <span className="font-mono text-[12px] text-[#7A8296]">Manifest V3</span>
             </div>
-            <h3 className="text-lg font-semibold text-white">
-              Manifest V3 Chrome Extension Recorder
+            <h3 className="mt-5 text-[16px] font-medium leading-6 text-[#EEF0F5]">
+              Chrome extension capture
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#9A9AA8]">
-              Included right in <code className="text-white">/extension</code>. Record live
-              click coordinates, element labels, and visible tab screenshots step-by-step,
-              then upload straight into your server via{" "}
-              <code className="text-white">/api/demos/import-capture</code>.
+            <p className="mt-2 text-[14px] leading-6 text-[#A3A9B8]">
+              Included in <code className="font-mono text-[13px] text-[#EEF0F5]">/extension</code>.
+              Record click coordinates, element labels, and visible tab screenshots step by step,
+              then import via{" "}
+              <code className="font-mono text-[13px] text-[#EEF0F5]">/api/demos/import-capture</code>.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111116] p-6 transition hover:border-white/15">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-400">
-              <BarChart3 className="h-5 w-5" />
+          <div className="rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-6 md:col-span-5">
+            <div className="flex items-center justify-between">
+              <BarChart3 className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+              <span className="font-mono text-[12px] text-[#7A8296]">SQLite / Postgres</span>
             </div>
-            <h3 className="text-lg font-semibold text-white">
-              Real Step-by-Step Drop-off Funnel Analytics
+            <h3 className="mt-5 text-[16px] font-medium leading-6 text-[#EEF0F5]">
+              Step-by-step funnel analytics
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#9A9AA8]">
+            <p className="mt-2 text-[14px] leading-6 text-[#A3A9B8]">
               Track unique demo views, per-step retention, exact drop-off step, completions,
               and end-card CTA clicks without third-party scripts or SaaS lock-in.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111116] p-6 transition hover:border-white/15">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-400">
-              <Code2 className="h-5 w-5" />
+          <div className="rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-6 md:col-span-7">
+            <div className="flex items-center justify-between">
+              <Code2 className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+              <span className="font-mono text-[12px] text-[#7A8296]">/embed.js</span>
             </div>
-            <h3 className="text-lg font-semibold text-white">
-              Embed Anywhere with /embed.js or Iframe
+            <h3 className="mt-5 text-[16px] font-medium leading-6 text-[#EEF0F5]">
+              Embed anywhere with /embed.js or iframe
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#9A9AA8]">
-              Drop a responsive <code className="text-white">&lt;iframe&gt;</code>, auto-resizing{" "}
-              <code className="text-white">embed.js</code> snippet, or programmatic{" "}
-              <code className="text-white">window.Guyde.openModal()</code> tour into any docs
-              or marketing page.
+            <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#A3A9B8]">
+              Drop a responsive <code className="font-mono text-[13px] text-[#EEF0F5]">&lt;iframe&gt;</code>,
+              auto-resizing <code className="font-mono text-[13px] text-[#EEF0F5]">embed.js</code> snippet,
+              or programmatic{" "}
+              <code className="font-mono text-[13px] text-[#EEF0F5]">window.Guyde.openModal()</code>{" "}
+              tour into any docs or marketing page.
             </p>
           </div>
         </div>
@@ -299,65 +352,74 @@ docker compose up -d
       {/* Competitor Comparison Table */}
       <section
         id="compare"
-        className="border-y border-white/[0.06] bg-[#0D0D11] py-20"
+        className="border-y border-[rgba(238,240,245,0.08)] bg-[#07080D]/60 py-24"
       >
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#FF5A36]">
-                Transparent Comparison
+              <p className="text-[13px] font-normal text-[#7A8296]">
+                Transparent comparison
               </p>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
-                Guyde vs Supademo, Arcade &amp; Navattic
+              <h2 className="mt-3 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EEF0F5] sm:text-[36px]">
+                Guyde vs Supademo, Arcade, and Navattic
               </h2>
             </div>
-            <p className="max-w-md text-sm text-[#9A9AA8]">
-              Why pay $2,160–$6,000/year per team just to show clickable product screenshots on your homepage?
+            <p className="max-w-md text-[14px] leading-6 text-[#A3A9B8]">
+              Why pay $2,160–$6,000 per year per team just to show clickable product screenshots on your homepage
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-white/[0.09] bg-[#111116]">
-            <table className="w-full min-w-[740px] border-collapse text-left text-xs">
+          <div className="overflow-x-auto rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C]">
+            <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
               <thead>
-                <tr className="border-b border-white/[0.08] bg-[#15151C]">
-                  <th className="px-5 py-4 font-semibold text-[#A2A2B4]">Capability</th>
-                  <th className="px-4 py-4 text-center font-semibold text-white">
+                <tr className="border-b border-[rgba(238,240,245,0.08)] bg-[#1A1E28]/50">
+                  <th className="px-6 py-4 font-medium text-[#A3A9B8]">Capability</th>
+                  <th className="px-4 py-4 text-center font-medium text-[#EEF0F5]">
                     Guyde OSS
-                    <span className="mt-0.5 block font-mono text-[10px] font-normal text-[#FF7B5C]">
-                      Self-Hosted
+                    <span className="mt-1 block font-mono text-[12px] font-normal text-[#7A8296]">
+                      Self-hosted
                     </span>
                   </th>
-                  <th className="px-4 py-4 text-center font-semibold text-white bg-[#FF5A36]/[0.07]">
+                  <th className="bg-[#1A1E28]/70 px-4 py-4 text-center font-medium text-[#EEF0F5]">
                     Guyde Cloud Pro
-                    <span className="mt-0.5 block font-mono text-[10px] font-normal text-[#FFB020]">
-                      $25/mo flat
+                    <span className="mt-1 block font-mono text-[12px] font-normal tabular-nums text-[#38BDF8]">
+                      $25 / mo flat
                     </span>
                   </th>
-                  <th className="px-4 py-4 text-center font-medium text-[#9A9AA8]">
+                  <th className="px-4 py-4 text-center font-normal text-[#A3A9B8]">
                     Supademo
-                    <span className="mt-0.5 block font-mono text-[10px]">$36/seat/mo</span>
+                    <span className="mt-1 block font-mono text-[12px] tabular-nums text-[#7A8296]">
+                      $36 / seat / mo
+                    </span>
                   </th>
-                  <th className="px-4 py-4 text-center font-medium text-[#9A9AA8]">
+                  <th className="px-4 py-4 text-center font-normal text-[#A3A9B8]">
                     Arcade
-                    <span className="mt-0.5 block font-mono text-[10px]">$42/seat/mo</span>
+                    <span className="mt-1 block font-mono text-[12px] tabular-nums text-[#7A8296]">
+                      $42 / seat / mo
+                    </span>
                   </th>
-                  <th className="px-4 py-4 text-center font-medium text-[#9A9AA8]">
+                  <th className="px-4 py-4 text-center font-normal text-[#A3A9B8]">
                     Navattic
-                    <span className="mt-0.5 block font-mono text-[10px]">$500/mo</span>
+                    <span className="mt-1 block font-mono text-[12px] tabular-nums text-[#7A8296]">
+                      $500 / mo
+                    </span>
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[rgba(238,240,245,0.08)]">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature} className="hover:bg-white/[0.015]">
-                    <td className="px-5 py-3.5 font-medium text-[#E5E5EC]">{row.feature}</td>
-                    <td className="px-4 py-3.5 text-center">{renderCell(row.guydeSelf, true)}</td>
-                    <td className="px-4 py-3.5 text-center bg-[#FF5A36]/[0.04]">
+                  <tr
+                    key={row.feature}
+                    className="transition-colors duration-150 hover:bg-[rgba(238,240,245,0.02)]"
+                  >
+                    <td className="px-6 py-4 font-normal text-[#EEF0F5]">{row.feature}</td>
+                    <td className="px-4 py-4 text-center">{renderCell(row.guydeSelf, true)}</td>
+                    <td className="bg-[#1A1E28]/40 px-4 py-4 text-center">
                       {renderCell(row.guydeCloud, true)}
                     </td>
-                    <td className="px-4 py-3.5 text-center">{renderCell(row.supademo)}</td>
-                    <td className="px-4 py-3.5 text-center">{renderCell(row.arcade)}</td>
-                    <td className="px-4 py-3.5 text-center">{renderCell(row.navattic)}</td>
+                    <td className="px-4 py-4 text-center">{renderCell(row.supademo)}</td>
+                    <td className="px-4 py-4 text-center">{renderCell(row.arcade)}</td>
+                    <td className="px-4 py-4 text-center">{renderCell(row.navattic)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -367,48 +429,51 @@ docker compose up -d
       </section>
 
       {/* Open-Core Pricing Section */}
-      <section id="pricing" className="mx-auto max-w-6xl px-5 py-20">
-        <div className="mb-12 text-center">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#FF5A36]">
-            Open-Core Pricing
+      <section id="pricing" className="mx-auto max-w-[1200px] px-6 py-24">
+        <div className="mb-12 max-w-2xl">
+          <p className="text-[13px] font-normal text-[#7A8296]">
+            Open-core pricing
           </p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Free to self-host forever. Flat-rate Cloud Pro.
+          <h2 className="mt-3 text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#EEF0F5] sm:text-[36px]">
+            Free to self-host forever, flat-rate Cloud Pro
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#9A9AA8]">
-            No punitive per-seat multipliers. Pay one flat workspace price only when you want managed hosting and commercial Pro add-ons.
+          <p className="mt-3 text-[15px] leading-6 text-[#A3A9B8]">
+            No per-seat multipliers. Pay one flat workspace price only when you want managed
+            hosting and commercial Pro unlocks.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {/* Self-Hosted AGPL-3.0 */}
-          <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111116] p-7">
+          <div className="flex flex-col justify-between rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-8">
             <div>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#9A9AA8]">
+                <span className="font-mono text-[12px] text-[#7A8296]">
                   Community · AGPL-3.0
                 </span>
-                <Database className="h-4 w-4 text-[#9A9AA8]" />
+                <Database className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
               </div>
-              <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-4xl font-bold text-white">$0</span>
-                <span className="text-sm text-[#8E8E9E]">/ forever</span>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-[36px] font-medium leading-none tabular-nums text-[#EEF0F5]">
+                  $0
+                </span>
+                <span className="text-[14px] text-[#7A8296]">/ forever</span>
               </div>
-              <p className="mt-2.5 text-sm text-[#9A9AA8]">
-                Zero-config SQLite or Docker Compose + PostgreSQL on your own infrastructure.
+              <p className="mt-3 text-[14px] leading-6 text-[#A3A9B8]">
+                Zero-config SQLite or Docker Compose with PostgreSQL on your own infrastructure.
               </p>
 
-              <ul className="mt-6 space-y-2.5 text-xs text-[#D4D4E0]">
+              <ul className="mt-6 space-y-3 text-[14px] text-[#A3A9B8]">
                 {[
-                  "Unlimited interactive demos & unlimited steps",
-                  "Visual Hotspot & Pan/Zoom Studio editor",
-                  "Manifest V3 Chrome Extension capture",
-                  "Responsive /embed.js & iframe player",
-                  "Real step drop-off funnel analytics in your DB",
-                  "Subtle 'Made with Guyde' player badge",
+                  "Unlimited interactive demos and steps",
+                  "Visual hotspot and pan-and-zoom Studio editor",
+                  "Manifest V3 Chrome extension capture",
+                  "Responsive /embed.js and iframe player",
+                  "Step drop-off funnel analytics in your database",
+                  "Subtle Made with Guyde player badge",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <li key={item} className="flex items-center gap-3">
+                    <Check className="h-4 w-4 shrink-0 text-[#4CC38A]" strokeWidth={1.5} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -417,44 +482,47 @@ docker compose up -d
 
             <Link
               href="/studio"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.05] py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.1]"
+              className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[rgba(238,240,245,0.12)] bg-[#1A1E28] text-[14px] font-medium text-[#EEF0F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[rgba(238,240,245,0.2)] hover:bg-[#222736] active:scale-[0.98]"
             >
-              Launch Local Studio
-              <ArrowRight className="h-4 w-4" />
+              <span>Launch local Studio</span>
+              <ArrowRight className="h-4 w-4 text-[#A3A9B8]" strokeWidth={1.5} />
             </Link>
           </div>
 
           {/* Cloud Pro / ee/ */}
-          <div className="relative flex flex-col justify-between rounded-2xl border border-[#FF5A36]/45 bg-gradient-to-b from-[#171315] to-[#111116] p-7 shadow-[0_24px_60px_-24px_rgba(255,90,54,0.35)]">
+          <div className="flex flex-col justify-between rounded-2xl border border-[rgba(56,189,248,0.28)] bg-[#11141C] p-8">
             <div>
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[#FF7B5C]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  Cloud Pro · Flat Team Plan
+                <span className="font-mono text-[12px] text-[#38BDF8]">
+                  Cloud Pro · Flat team plan
                 </span>
-                <span className="rounded-full bg-[#FF5A36]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FF7B5C]">
-                  Save 88%
+                <span className="font-mono text-[12px] tabular-nums text-[#7A8296]">
+                  Unlimited seats
                 </span>
               </div>
-              <div className="mt-4 flex items-baseline gap-1.5">
-                <span className="text-4xl font-bold text-white">$25</span>
-                <span className="text-sm text-[#A2A2B4]">/ month · unlimited seats</span>
+              <div className="mt-4 flex items-baseline gap-2">
+                <span className="text-[36px] font-medium leading-none tabular-nums text-[#EEF0F5]">
+                  $25
+                </span>
+                <span className="text-[14px] text-[#7A8296]">/ month flat</span>
               </div>
-              <p className="mt-2.5 text-sm text-[#A8A8B8]">
-                Managed global CDN hosting + commercial <code className="text-white">ee/</code> unlocks for growing teams.
+              <p className="mt-3 text-[14px] leading-6 text-[#A3A9B8]">
+                Managed global CDN hosting plus commercial{" "}
+                <code className="font-mono text-[13px] text-[#EEF0F5]">ee/</code> unlocks for
+                growing teams.
               </p>
 
-              <ul className="mt-6 space-y-2.5 text-xs text-[#ECECF4]">
+              <ul className="mt-6 space-y-3 text-[14px] text-[#EEF0F5]">
                 {[
-                  "Everything in Community Self-Hosted",
-                  "Remove 'Made with Guyde' watermark badge",
+                  "Everything in Community self-hosted",
+                  "Remove Made with Guyde watermark badge",
                   "Custom domains (demos.yourdomain.com)",
-                  "AI voiceover narration hooks per step",
+                  "Voiceover narration hooks per step",
                   "Lead-capture email gate before step N",
-                  "Team workspaces, RBAC & priority support",
+                  "Team workspaces, RBAC, and priority support",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF5A36]" />
+                  <li key={item} className="flex items-center gap-3">
+                    <Check className="h-4 w-4 shrink-0 text-[#38BDF8]" strokeWidth={1.5} />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -463,75 +531,87 @@ docker compose up -d
 
             <Link
               href="/studio"
-              className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A36] py-2.5 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
+              className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#EEF0F5] text-[14px] font-medium text-[#07080D] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white active:scale-[0.98]"
             >
-              Try Studio Free Now
-              <ArrowRight className="h-4 w-4" />
+              <span>Try Studio free</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 1-Minute Self-Host Quickstart */}
-      <section id="self-host" className="border-t border-white/[0.06] bg-[#0D0D11] py-20">
-        <div className="mx-auto max-w-4xl px-5">
-          <div className="rounded-2xl border border-white/10 bg-[#111116] p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Terminal className="h-5 w-5 text-[#FF5A36]" />
-                <h3 className="text-lg font-semibold text-white">
-                  1-Minute Self-Host Quickstart
+      {/* Self-Host Quickstart */}
+      <section
+        id="self-host"
+        className="border-t border-[rgba(238,240,245,0.08)] bg-[#07080D]/60 py-24"
+      >
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="rounded-2xl border border-[rgba(238,240,245,0.08)] bg-[#11141C] p-6 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <Terminal className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+                <h3 className="text-[18px] font-medium text-[#EEF0F5]">
+                  Self-host in one minute
                 </h3>
               </div>
-              <CopyButton text={dockerQuickstart} label="Copy Command" />
+              <CopyButton text={dockerQuickstart} label="Copy command" />
             </div>
 
-            <p className="mt-2 text-sm text-[#9A9AA8]">
-              Boots with zero external dependencies using SQLite, or attach PostgreSQL with the included{" "}
-              <code className="text-white">docker-compose.yml</code> and{" "}
-              <code className="text-white">db/schema.postgres.sql</code>.
+            <p className="mt-3 max-w-2xl text-[14px] leading-6 text-[#A3A9B8]">
+              Boots with zero external dependencies using SQLite, or attach PostgreSQL with the
+              included <code className="font-mono text-[13px] text-[#EEF0F5]">docker-compose.yml</code>{" "}
+              and <code className="font-mono text-[13px] text-[#EEF0F5]">db/schema.postgres.sql</code>.
             </p>
 
-            <pre className="mt-4 overflow-x-auto rounded-xl border border-white/[0.08] bg-[#08080A] p-4 font-mono text-xs leading-relaxed text-[#E2E2EE]">
+            <pre className="mt-4 overflow-x-auto rounded-lg border border-[rgba(238,240,245,0.08)] bg-[#07080D] p-4 font-mono text-[13px] leading-6 text-[#EEF0F5]">
               {dockerQuickstart}
             </pre>
 
-            <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-[#8E8E9E]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                Magic-byte upload validation &amp; XSS-safe CTAs
+            <div className="mt-6 flex flex-wrap items-center gap-6 text-[13px] text-[#7A8296]">
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+                <span>Magic-byte upload validation and XSS-safe CTAs</span>
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Layers className="h-4 w-4 text-[#FFB020]" />
-                Seeded 5-step demo ready on first boot
+              <span className="inline-flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#7A8296]" strokeWidth={1.5} />
+                <span>Seeded 5-step demo ready on first boot</span>
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/[0.07] bg-[#0A0A0C] py-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-[#7E7E90] sm:flex-row">
+      {/* Quiet Footer */}
+      <footer className="border-t border-[rgba(238,240,245,0.08)] bg-[#0B0D14] py-10">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-6 text-[13px] text-[#7A8296] sm:flex-row">
           <div className="flex items-center gap-3">
-            <GuydeLogo size={20} />
-            <span>· Open-Source Interactive Product Demos (AGPL-3.0)</span>
+            <GuydeLogo size={18} />
+            <span>· Open-source interactive product demos · AGPL-3.0</span>
           </div>
-          <div className="flex items-center gap-5">
-            <Link href="/studio" className="hover:text-white">
+          <div className="flex items-center gap-6">
+            <Link
+              href="/studio"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
               Studio
             </Link>
-            <Link href="/d/demo" className="hover:text-white">
-              Live Demo
+            <Link
+              href="/d/demo"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
+              Live demo
             </Link>
-            <Link href="/embed/demo" className="hover:text-white">
-              Embed Player
+            <Link
+              href="/embed/demo"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
+            >
+              Embed player
             </Link>
             <a
               href="https://github.com/jh1nresh/guyde"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white"
+              className="transition-colors duration-150 hover:text-[#EEF0F5]"
             >
               GitHub
             </a>

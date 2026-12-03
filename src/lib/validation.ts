@@ -143,7 +143,7 @@ export function validateSafeImageUrl(
 
 export function validateAccentColor(raw: string): string {
   const trimmed = raw.trim();
-  return HEX_COLOR_REGEX.test(trimmed) ? trimmed : "#FF5A36";
+  return HEX_COLOR_REGEX.test(trimmed) ? trimmed : "#38BDF8";
 }
 
 const tooltipPlacementSchema = z.enum(["auto", "top", "bottom", "left", "right"] satisfies [
@@ -160,7 +160,7 @@ export const createDemoSchema = z.object({
   title: z.string().trim().min(1, "Title is required").max(120),
   slug: z.string().trim().optional(),
   description: z.string().trim().max(500).optional().default(""),
-  accent_color: z.string().trim().regex(HEX_COLOR_REGEX, "Invalid hex color").optional().default("#FF5A36"),
+  accent_color: z.string().trim().regex(HEX_COLOR_REGEX, "Invalid hex color").optional().default("#38BDF8"),
   cta_title: z.string().trim().max(120).optional().default("Ready to try it yourself?"),
   cta_description: z.string().trim().max(300).optional().default("Launch your own interactive walkthrough in minutes."),
   cta_button_label: z.string().trim().max(60).optional().default("Start Free"),
@@ -222,7 +222,7 @@ export const importCaptureSchema = z.object({
   title: z.string().trim().min(1).max(120).optional().default("Captured Walkthrough"),
   slug: z.string().trim().optional(),
   description: z.string().trim().max(500).optional().default("Captured with the Guyde Chrome Extension"),
-  accent_color: z.string().trim().regex(HEX_COLOR_REGEX).optional().default("#FF5A36"),
+  accent_color: z.string().trim().regex(HEX_COLOR_REGEX).optional().default("#38BDF8"),
   steps: z
     .array(
       z.object({

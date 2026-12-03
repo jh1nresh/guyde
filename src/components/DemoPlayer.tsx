@@ -10,7 +10,6 @@ import {
   Maximize2,
   Minimize2,
   RotateCcw,
-  Sparkles,
   ZoomIn,
 } from "lucide-react";
 import type { DemoWithSteps, TooltipPlacement } from "@/lib/types";
@@ -22,6 +21,8 @@ interface DemoPlayerProps {
   trackAnalytics?: boolean;
   /** Compact chrome when embedded inside an iframe or hero card */
   embedded?: boolean;
+  /** Surface palette: ink for landing/standalone, graphite for Studio */
+  tone?: "ink" | "graphite";
   /** Optional controlled step index (used in Studio preview) */
   initialStepIndex?: number;
   /** Callback when step changes */
@@ -43,7 +44,6 @@ function getOrCreateSessionId(demoId: string): string {
 }
 
 function resolveAutoPlacement(viewX: number, viewY: number): Exclude<TooltipPlacement, "auto"> {
-  // Choose side with most room so tooltip never clips outside the frame
   if (viewX > 62) return "left";
   if (viewX < 34) return "right";
   if (viewY > 60) return "top";
@@ -76,6 +76,7 @@ export function DemoPlayer({
   demo,
   trackAnalytics = true,
   embedded = false,
+  tone = "ink",
   initialStepIndex = 0,
   onStepChange,
 }: DemoPlayerProps) {
@@ -94,16 +95,32 @@ export function DemoPlayer({
   const sentCompleteRef = useRef<boolean>(false);
 
   const currentStep = demo.steps[stepIndex] ?? null;
-  const accent = demo.accent_color || "#FF5A36";
+  const accent = demo.accent_color || "#38BDF8";
 
-  // Keep step index valid if demo steps update
+  const isGraphite = tone === "graphite";
+  const frameBg = isGraphite ? "bg-[#19191B]" : "bg-[#11141C]";
+  const stageBg = isGraphite ? "bg-[#0F0F10]" : "bg-[#07080D]";
+  const raisedBg = isGraphite ? "bg-[#232325]" : "bg-[#1A1E28]";
+  const hairline = isGraphite
+    ? "border-[rgba(237,237,237,0.08)]"
+    : "border-[rgba(238,240,245,0.08)]";
+  const hairlineStrong = isGraphite
+    ? "border-[rgba(237,237,237,0.14)]"
+    : "border-[rgba(238,240,245,0.14)]";
+  const textPrimary = isGraphite ? "text-[#EDEDED]" : "text-[#EEF0F5]";
+  const textSecondary = isGraphite ? "text-[#A1A1A6]" : "text-[#A3A9B8]";
+  const textMuted = isGraphite ? "text-[#85858B]" : "text-[#7A8296]";
+  const primaryBtn = isGraphite
+    ? "bg-[#EDEDED] text-[#0F0F10] hover:bg-white"
+    : "bg-[#EEF0F5] text-[#07080D] hover:bg-white";
+  const keycapClass = isGraphite ? "guyde-keycap-graphite" : "guyde-keycap";
+
   useEffect(() => {
     if (totalSteps > 0 && stepIndex >= totalSteps) {
       setStepIndex(totalSteps - 1);
     }
   }, [totalSteps, stepIndex]);
 
-  // Fire analytics event safely
   const sendEvent = useCallback(
     (
       eventType: "view" | "step_view" | "complete" | "cta_click",
@@ -144,14 +161,12 @@ export function DemoPlayer({
     [demo.id, demo.slug, trackAnalytics]
   );
 
-  // Record initial view once
   useEffect(() => {
     if (!trackAnalytics || sentViewRef.current || totalSteps === 0) return;
     sentViewRef.current = true;
     sendEvent("view", demo.steps[0]?.id ?? null, 0);
   }, [demo.steps, sendEvent, totalSteps, trackAnalytics]);
 
-  // Record step_view when viewing a step
   useEffect(() => {
     if (!trackAnalytics || !currentStep || completed) return;
     if (sentStepsRef.current.has(currentStep.id)) return;
@@ -159,7 +174,6 @@ export function DemoPlayer({
     sendEvent("step_view", currentStep.id, stepIndex);
   }, [completed, currentStep, sendEvent, stepIndex, trackAnalytics]);
 
-  // Notify parent iframe height when embedded
   useEffect(() => {
     if (!embedded || typeof window === "undefined" || window.parent === window) return;
     const notify = () => {
@@ -217,7 +231,6 @@ export function DemoPlayer({
     onStepChange?.(0);
   }, [onStepChange]);
 
-  // Keyboard navigation: ArrowRight, Space, ArrowLeft, Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -289,14 +302,14 @@ export function DemoPlayer({
     switch (resolvedPlacement) {
       case "left":
         return {
-          left: `${Math.max(4, x - 3.5)}%`,
-          top: `${Math.min(82, Math.max(18, y))}%`,
+          left: `${Math.max(4, x - 4.5)}%`,
+          top: `${Math.min(80, Math.max(22, y))}%`,
           transform: "translate(-100%, -50%)",
         };
       case "right":
         return {
-          left: `${Math.min(96, x + 3.5)}%`,
-          top: `${Math.min(82, Math.max(18, y))}%`,
+          left: `${Math.min(96, x + 4.5)}%`,
+          top: `${Math.min(80, Math.max(22, y))}%`,
           transform: "translate(0%, -50%)",
         };
       case "top":
@@ -315,13 +328,15 @@ export function DemoPlayer({
     }
   }, [camera.viewX, camera.viewY, resolvedPlacement]);
 
-  const progressPercent =
-    totalSteps === 0 ? 0 : completed ? 100 : Math.round(((stepIndex + 1) / totalSteps) * 100);
+  const progressRatio =
+    totalSteps === 0 ? 0 : completed ? 1 : (stepIndex + 1) / totalSteps;
 
   if (totalSteps === 0) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-[#121216] p-12 text-center">
-        <p className="text-sm text-[#9A9AA8]">This demo has no steps yet. Add slides in Studio.</p>
+      <div className={`rounded-2xl border ${hairline} ${frameBg} p-12 text-center`}>
+        <p className={`text-[14px] ${textSecondary}`}>
+          This demo has no steps yet. Add slides in Studio.
+        </p>
       </div>
     );
   }
@@ -329,26 +344,29 @@ export function DemoPlayer({
   return (
     <div
       ref={containerRef}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E12] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.85)]"
+      className={`relative flex flex-col overflow-hidden rounded-2xl border ${hairline} ${frameBg} shadow-[0_24px_64px_-20px_rgba(0,0,0,0.72)]`}
       data-testid="guyde-player"
     >
-      {/* Top Progress Bar */}
-      <div className="h-[3px] w-full bg-white/[0.06]">
+      {/* Top Optical Progress Line */}
+      <div className="h-[2px] w-full bg-[rgba(238,240,245,0.06)]">
         <div
-          className="h-full transition-all duration-500 ease-out"
-          style={{ width: `${progressPercent}%`, backgroundColor: accent }}
+          className="h-full w-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            transform: `scaleX(${progressRatio})`,
+            backgroundColor: accent,
+          }}
         />
       </div>
 
       {/* Player Header Chrome */}
-      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#111116]/95 px-4 py-2.5">
+      <div className={`flex h-11 items-center justify-between gap-4 border-b ${hairline} px-4`}>
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]/80" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]/80" />
+          <div className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(238,240,245,0.14)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(238,240,245,0.14)]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[rgba(238,240,245,0.14)]" />
           </div>
-          <span className="truncate text-xs font-medium text-[#E5E5EC]">
+          <span className={`truncate text-[13px] font-medium ${textPrimary}`}>
             {demo.title}
           </span>
           {currentStep && !completed && currentStep.zoom > 1.05 && (
@@ -356,47 +374,57 @@ export function DemoPlayer({
               type="button"
               onClick={() => setZoomEnabled((z) => !z)}
               title="Toggle hotspot zoom"
-              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-[#B8B8C6] transition hover:border-white/20 hover:text-white"
+              className={`hidden h-6 items-center gap-1.5 rounded-md border ${hairline} ${raisedBg} px-2 font-mono text-[11px] tabular-nums ${textSecondary} transition-colors duration-150 hover:${textPrimary} sm:inline-flex`}
             >
-              <ZoomIn className="h-3 w-3" style={{ color: accent }} />
-              {zoomEnabled ? `${currentStep.zoom.toFixed(1)}x` : "1.0x"}
+              <ZoomIn className="h-3.5 w-3.5" style={{ color: zoomEnabled ? accent : undefined }} strokeWidth={1.5} />
+              <span>{zoomEnabled ? `${currentStep.zoom.toFixed(2)}x` : "1.00x"}</span>
             </button>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="font-mono text-[11px] text-[#8E8E9E]">
+        <div className="flex items-center gap-3">
+          {currentStep && !completed && (
+            <span
+              className={`hidden font-mono text-[12px] tabular-nums ${textMuted} sm:inline`}
+              title="Active hotspot coordinates"
+            >
+              {Math.round(currentStep.hotspot_x)}% · {Math.round(currentStep.hotspot_y)}%
+            </span>
+          )}
+          <span className={`font-mono text-[12px] tabular-nums ${textSecondary}`}>
             {completed ? "Complete" : `${stepIndex + 1} / ${totalSteps}`}
           </span>
-          <button
-            type="button"
-            onClick={handleRestart}
-            aria-label="Restart demo"
-            className="rounded-md p-1.5 text-[#8E8E9E] transition hover:bg-white/[0.07] hover:text-white"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={toggleFullscreen}
-            aria-label="Toggle fullscreen"
-            className="rounded-md p-1.5 text-[#8E8E9E] transition hover:bg-white/[0.07] hover:text-white"
-          >
-            {isFullscreen ? (
-              <Minimize2 className="h-3.5 w-3.5" />
-            ) : (
-              <Maximize2 className="h-3.5 w-3.5" />
-            )}
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={handleRestart}
+              aria-label="Restart demo"
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${textMuted} transition-colors duration-150 hover:bg-[rgba(238,240,245,0.06)] hover:${textPrimary} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50`}
+            >
+              <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label="Toggle fullscreen"
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${textMuted} transition-colors duration-150 hover:bg-[rgba(238,240,245,0.06)] hover:${textPrimary} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50`}
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-4 w-4" strokeWidth={1.5} />
+              ) : (
+                <Maximize2 className="h-4 w-4" strokeWidth={1.5} />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Main Stage (16:10 cinema viewport) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#09090B] select-none">
+      {/* Main Stage (16:10 optical viewport) */}
+      <div className={`relative aspect-[16/10] w-full overflow-hidden ${stageBg} select-none`}>
         {/* Zoomable Slide Layer */}
         {currentStep && (
           <div
-            className="absolute inset-0 will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="absolute inset-0 will-change-transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               transformOrigin: "0 0",
               transform: `translate(${camera.tx}%, ${camera.ty}%) scale(${camera.zoom})`,
@@ -414,47 +442,40 @@ export function DemoPlayer({
         {/* Interactive Hotspot + Crisp Unscaled Tooltip Overlay */}
         {currentStep && !completed && (
           <div className="absolute inset-0 z-10">
-            {/* Clickable Hotspot Pin */}
+            {/* Clickable Optical Hotspot Pin */}
             <button
               type="button"
               onClick={handleNext}
               aria-label={`Click hotspot: ${currentStep.title}`}
               data-testid="guyde-hotspot"
-              className="absolute cursor-pointer focus:outline-none"
+              className="absolute cursor-pointer focus-visible:outline-none"
               style={{
                 left: `${camera.viewX}%`,
                 top: `${camera.viewY}%`,
               }}
             >
-              {/* Outer concentric pulse rings */}
+              {/* Single restrained optical ring strictly on active interactive hotspot */}
               <span
-                className="guyde-hotspot-ripple pointer-events-none absolute left-0 top-0 h-11 w-11 rounded-full border-2"
-                style={{
-                  borderColor: accent,
-                  backgroundColor: `${accent}26`,
-                }}
-              />
-              <span
-                className="guyde-hotspot-ripple-delay pointer-events-none absolute left-0 top-0 h-11 w-11 rounded-full border"
+                className="guyde-hotspot-ring pointer-events-none absolute left-0 top-0 h-10 w-10 rounded-full border"
                 style={{
                   borderColor: accent,
                 }}
               />
-              {currentStep.highlight_shape === "beacon" && (
-                <span
-                  className="guyde-hotspot-beacon pointer-events-none absolute left-0 top-0 h-12 w-12 rounded-full border border-dashed"
-                  style={{ borderColor: `${accent}cc` }}
-                />
-              )}
               {currentStep.highlight_shape === "ring" && (
                 <span
-                  className="pointer-events-none absolute left-0 top-0 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
+                  className="pointer-events-none absolute left-0 top-0 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border"
                   style={{ borderColor: accent }}
                 />
               )}
-              {/* Core Breathing Dot */}
+              {currentStep.highlight_shape === "beacon" && (
+                <span
+                  className="pointer-events-none absolute left-0 top-0 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed"
+                  style={{ borderColor: `${accent}99` }}
+                />
+              )}
+              {/* Core Optical Target Dot */}
               <span
-                className="guyde-hotspot-core relative block h-5 w-5 rounded-full border-2 border-white shadow-lg"
+                className="relative block h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#EEF0F5] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95"
                 style={{ backgroundColor: accent }}
               />
             </button>
@@ -462,50 +483,47 @@ export function DemoPlayer({
             {/* Smart Positioned Tooltip Callout */}
             <div
               style={tooltipStyle}
-              className="absolute z-20 w-[268px] sm:w-[310px] rounded-xl border border-white/15 bg-[#121218]/95 p-4 text-left shadow-[0_20px_50px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-500 ease-out"
+              className={`absolute z-20 w-[272px] rounded-xl border ${hairlineStrong} ${frameBg} p-4 text-left shadow-[0_18px_48px_rgba(0,0,0,0.72)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[308px]`}
             >
-              <div className="mb-1.5 flex items-center justify-between gap-2">
+              <div className="mb-2 flex items-center justify-between gap-2">
                 <span
-                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider"
-                  style={{
-                    backgroundColor: `${accent}22`,
-                    color: accent,
-                  }}
+                  className="font-mono text-[12px] font-normal tabular-nums"
+                  style={{ color: accent }}
                 >
                   Step {stepIndex + 1} of {totalSteps}
                 </span>
-                <span className="font-mono text-[10px] text-[#7D7D8F]">
-                  Click pin or →
+                <span className={`inline-flex items-center gap-1.5 text-[12px] ${textMuted}`}>
+                  <span>Click pin or</span>
+                  <kbd className={keycapClass}>→</kbd>
                 </span>
               </div>
 
-              <h3 className="text-[14px] font-semibold leading-snug text-white">
+              <h3 className={`text-[14px] font-medium leading-5 ${textPrimary}`}>
                 {currentStep.title}
               </h3>
               {currentStep.description && (
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#B2B2C2]">
+                <p className={`mt-1.5 text-[13px] leading-5 ${textSecondary}`}>
                   {currentStep.description}
                 </p>
               )}
 
-              <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
+              <div className={`mt-4 flex items-center justify-between gap-2 border-t ${hairline} pt-3`}>
                 <button
                   type="button"
                   onClick={handlePrev}
                   disabled={stepIndex === 0}
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-[#9A9AA8] transition hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium ${textSecondary} transition-colors duration-150 hover:bg-[rgba(238,240,245,0.06)] hover:${textPrimary} disabled:cursor-not-allowed disabled:opacity-35`}
                 >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  Back
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Back</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:brightness-110"
-                  style={{ backgroundColor: accent }}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${primaryBtn}`}
                 >
-                  {stepIndex === totalSteps - 1 ? "Finish" : "Next"}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>{stepIndex === totalSteps - 1 ? "Finish" : "Next"}</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
@@ -514,22 +532,19 @@ export function DemoPlayer({
 
         {/* Completion CTA End-Card Overlay */}
         {completed && (
-          <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#09090D]/80 p-6 backdrop-blur-md">
-            <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#13131A] p-7 text-center shadow-2xl">
-              <div
-                className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
-                style={{ backgroundColor: `${accent}22`, color: accent }}
-              >
-                <CheckCircle2 className="h-6 w-6" />
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#07080D]/82 p-6 backdrop-blur-sm">
+            <div className={`w-full max-w-md rounded-2xl border ${hairlineStrong} ${frameBg} p-8 text-center shadow-[0_24px_64px_rgba(0,0,0,0.7)]`}>
+              <div className={`mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-lg border ${hairline} ${raisedBg}`}>
+                <CheckCircle2 className="h-4 w-4 text-[#4CC38A]" strokeWidth={1.5} />
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-[#9A9AA8]">
-                Walkthrough Complete
+              <p className={`font-mono text-[12px] ${textMuted}`}>
+                Walkthrough complete
               </p>
-              <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
-                {demo.cta_title || "Ready to try it yourself?"}
+              <h3 className={`mt-2 text-[20px] font-medium leading-snug ${textPrimary}`}>
+                {demo.cta_title || "Ready to try it yourself"}
               </h3>
               {demo.cta_description && (
-                <p className="mt-2 text-sm leading-relaxed text-[#A3A3B3]">
+                <p className={`mt-2 text-[14px] leading-6 ${textSecondary}`}>
                   {demo.cta_description}
                 </p>
               )}
@@ -543,42 +558,51 @@ export function DemoPlayer({
                     onClick={() =>
                       sendEvent("cta_click", demo.steps[totalSteps - 1]?.id ?? null, totalSteps - 1)
                     }
-                    className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:brightness-110"
-                    style={{ backgroundColor: accent }}
+                    className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-[14px] font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${primaryBtn}`}
                   >
-                    {demo.cta_button_label || "Get Started"}
-                    <ExternalLink className="h-4 w-4" />
+                    <span>{demo.cta_button_label || "Get started"}</span>
+                    <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
                   </a>
                 )}
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-[#E5E5EC] transition hover:bg-white/[0.1]"
+                  className={`inline-flex h-10 items-center gap-2 rounded-lg border ${hairlineStrong} ${raisedBg} px-4 text-[14px] font-medium ${textPrimary} transition-colors duration-150 hover:bg-[rgba(238,240,245,0.08)] active:scale-[0.98]`}
                 >
-                  <RotateCcw className="h-4 w-4" />
-                  Replay
+                  <RotateCcw className={`h-4 w-4 ${textMuted}`} strokeWidth={1.5} />
+                  <span>Replay</span>
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Viral "Made with Guyde" Badge (removable in Cloud Pro / ee/) */}
+        {/* Quiet "Made with Guyde" Badge (removable in Cloud Pro / ee/) */}
         {demo.show_watermark && (
           <Link
             href="/"
             target={embedded ? "_blank" : undefined}
-            className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0E0E13]/85 px-2.5 py-1 text-[11px] font-medium text-[#C8C8D4] backdrop-blur-md transition hover:border-white/25 hover:text-white"
+            className={`absolute bottom-3 left-3 z-20 inline-flex h-7 items-center gap-1.5 rounded-md border ${hairline} bg-[#0B0D14]/88 px-2.5 text-[12px] font-normal ${textSecondary} backdrop-blur-sm transition-colors duration-150 hover:border-[rgba(238,240,245,0.18)] hover:${textPrimary}`}
           >
-            <Sparkles className="h-3 w-3 text-[#FF5A36]" />
-            Made with Guyde
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className={textMuted}
+            >
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.75" />
+              <circle cx="12" cy="12" r="2.25" fill="currentColor" />
+            </svg>
+            <span>Made with Guyde</span>
           </Link>
         )}
       </div>
 
       {/* Bottom Step Navigation Bar */}
-      <div className="flex items-center justify-between gap-3 border-t border-white/[0.07] bg-[#111116] px-4 py-2.5">
-        <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
+      <div className={`flex h-12 items-center justify-between gap-4 border-t ${hairline} px-4`}>
+        <div className="flex items-center gap-1.5 overflow-x-auto py-1">
           {demo.steps.map((s, idx) => {
             const isActive = !completed && idx === stepIndex;
             const isPast = completed || idx < stepIndex;
@@ -588,15 +612,15 @@ export function DemoPlayer({
                 type="button"
                 onClick={() => goToStep(idx)}
                 title={`Step ${idx + 1}: ${s.title}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  isActive ? "w-7" : "w-2 hover:w-3.5"
+                className={`h-1.5 rounded-full transition-colors duration-150 ${
+                  isActive ? "w-6" : "w-2"
                 }`}
                 style={{
                   backgroundColor: isActive
                     ? accent
                     : isPast
-                    ? `${accent}70`
-                    : "rgba(255,255,255,0.16)",
+                    ? `${accent}66`
+                    : "rgba(238,240,245,0.16)",
                 }}
                 aria-label={`Go to step ${idx + 1}`}
               />
@@ -604,26 +628,30 @@ export function DemoPlayer({
           })}
         </div>
 
-        <div className="flex items-center gap-2 text-[11px] text-[#7F7F90]">
-          <span className="hidden md:inline font-mono">
-            ← → Space · Esc
-          </span>
-          <button
-            type="button"
-            onClick={handlePrev}
-            disabled={!completed && stepIndex === 0}
-            className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-[#D2D2DE] transition hover:bg-white/[0.08] disabled:opacity-35"
-          >
-            Prev
-          </button>
-          <button
-            type="button"
-            onClick={completed ? handleRestart : handleNext}
-            className="rounded-md px-2.5 py-1 text-xs font-semibold text-white transition hover:brightness-110"
-            style={{ backgroundColor: accent }}
-          >
-            {completed ? "Replay" : stepIndex === totalSteps - 1 ? "Finish" : "Next"}
-          </button>
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-1.5 md:flex" aria-label="Keyboard shortcuts">
+            <kbd className={keycapClass}>←</kbd>
+            <kbd className={keycapClass}>→</kbd>
+            <kbd className={keycapClass}>Space</kbd>
+            <kbd className={keycapClass}>Esc</kbd>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrev}
+              disabled={!completed && stepIndex === 0}
+              className={`inline-flex h-8 items-center rounded-lg border ${hairline} ${raisedBg} px-3 text-[13px] font-medium ${textSecondary} transition-colors duration-150 hover:${textPrimary} disabled:cursor-not-allowed disabled:opacity-35`}
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              onClick={completed ? handleRestart : handleNext}
+              className={`inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${primaryBtn}`}
+            >
+              {completed ? "Replay" : stepIndex === totalSteps - 1 ? "Finish" : "Next"}
+            </button>
+          </div>
         </div>
       </div>
     </div>

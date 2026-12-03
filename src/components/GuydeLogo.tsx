@@ -1,23 +1,36 @@
 import React from "react";
 
-export function GuydeLogo({ size = 26, showWordmark = true }: { size?: number; showWordmark?: boolean }) {
+export function GuydeLogo({
+  size = 20,
+  showWordmark = true,
+  tone = "ink",
+}: {
+  size?: number;
+  showWordmark?: boolean;
+  tone?: "ink" | "graphite";
+}) {
+  const colorClass = tone === "graphite" ? "text-[#EDEDED]" : "text-[#EEF0F5]";
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className={`inline-flex items-center gap-2 select-none ${colorClass}`}>
       <svg
         width={size}
         height={size}
-        viewBox="0 0 32 32"
+        viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        className="shrink-0"
       >
-        <rect width="32" height="32" rx="8" fill="#17171D" stroke="rgba(255,255,255,0.14)" />
-        <circle cx="16" cy="16" r="10" stroke="#FF5A36" strokeOpacity="0.35" strokeWidth="1.75" />
-        <circle cx="16" cy="16" r="5.5" fill="#FF5A36" />
-        <circle cx="16" cy="16" r="2" fill="#FFF7F5" />
+        {/* Flat geometric optical aperture / viewfinder reticle */}
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
+        <line x1="12" y1="1.5" x2="12" y2="5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="12" y1="18.5" x2="12" y2="22.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="1.5" y1="12" x2="5.5" y2="12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="18.5" y1="12" x2="22.5" y2="12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="2.25" fill="currentColor" />
       </svg>
       {showWordmark && (
-        <span className="font-semibold tracking-tight text-[#F5F5F7] text-[17px]">
+        <span className="text-[16px] font-medium leading-none tracking-[-0.015em]">
           Guyde
         </span>
       )}

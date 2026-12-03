@@ -16,8 +16,8 @@ export default async function EmbedDemoPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#0A0A0C] p-1 sm:p-2">
-      <DemoPlayer demo={demo} trackAnalytics={true} embedded={true} />
+    <main className="min-h-screen bg-[#0B0D14] p-2">
+      <DemoPlayer demo={demo} trackAnalytics={true} embedded={true} tone="ink" />
     </main>
   );
 }
