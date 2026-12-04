@@ -2,6 +2,8 @@
 
 **Open-source interactive product demos without the $42/seat tax.**
 
+**Live Demo:** [https://guyde.jeezlabs.io](https://guyde.jeezlabs.io) · **Studio:** [https://guyde.jeezlabs.io/studio](https://guyde.jeezlabs.io/studio) · **Standalone Player:** [https://guyde.jeezlabs.io/d/demo](https://guyde.jeezlabs.io/d/demo)
+
 ![Guyde Landing & Interactive Demo](./docs/landing-unslop.png)
 
 ![Guyde Visual Hotspot Studio](./docs/studio-unslop.png)
@@ -121,8 +123,8 @@ window.Guyde.openModal("demo");
 | :--- | :--- | :--- |
 | `PORT` | `3103` | HTTP port for Next.js server |
 | `NEXT_PUBLIC_APP_URL` | `http://localhost:3103` | Public origin used in embed snippets & links |
-| `GUYDE_DB_PATH` | `./data/guyde.db` | Path to SQLite database file |
-| `GUYDE_UPLOAD_DIR` | `./data/uploads` | Local directory for validated screenshot uploads |
+| `GUYDE_DB_PATH` | `./data/guyde.db` (`/tmp/guyde/guyde.db` on Vercel) | Path to SQLite database file |
+| `GUYDE_UPLOAD_DIR` | `./data/uploads` (`/tmp/guyde/uploads` on Vercel) | Local directory for validated screenshot uploads |
 | `GUYDE_API_TOKEN` | — | Static Bearer token for Chrome Extension & API mutations |
 | `GUYDE_SESSION_SECRET` | — | HMAC signing secret for Studio session cookies |
 | `GUYDE_STUDIO_PASSWORD` | _(empty)_ | Optional password gate for `/studio` |

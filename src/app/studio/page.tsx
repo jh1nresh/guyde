@@ -7,7 +7,9 @@ export default function StudioHomePage() {
   const demos = listDemos();
   const activeDemo = demos[0] ? getDemoById(demos[0].id) : null;
   const analytics = activeDemo ? getDemoFunnelAnalytics(activeDemo.id) : null;
-  const appOrigin = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3103";
+  const appOrigin =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+    (process.env.VERCEL ? "https://guyde.jeezlabs.io" : "http://localhost:3103");
 
   return (
     <StudioWorkspace

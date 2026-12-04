@@ -20,7 +20,8 @@ export default async function StandaloneDemoPage({
   }
 
   const baseUrl =
-    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") || "http://localhost:3103";
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+    (process.env.VERCEL ? "https://guyde.jeezlabs.io" : "http://localhost:3103");
   const shareUrl = `${baseUrl}/d/${demo.slug}`;
 
   return (

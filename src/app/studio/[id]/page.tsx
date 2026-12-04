@@ -16,7 +16,9 @@ export default async function StudioDemoPage({
     notFound();
   }
   const analytics = getDemoFunnelAnalytics(activeDemo.id);
-  const appOrigin = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3103";
+  const appOrigin =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+    (process.env.VERCEL ? "https://guyde.jeezlabs.io" : "http://localhost:3103");
 
   return (
     <StudioWorkspace

@@ -19,7 +19,10 @@ let dbInstance: Database.Database | null = null;
 let currentDbPath: string | null = null;
 
 export function getDbPath(): string {
-  const configured = process.env.GUYDE_DB_PATH || path.join(process.cwd(), "data", "guyde.db");
+  const defaultPath = process.env.VERCEL
+    ? path.join("/tmp", "guyde", "guyde.db")
+    : path.join(process.cwd(), "data", "guyde.db");
+  const configured = process.env.GUYDE_DB_PATH || defaultPath;
   return configured === ":memory:" ? ":memory:" : path.resolve(configured);
 }
 
@@ -135,6 +138,9 @@ function seedIfEmpty(db: Database.Database): void {
 
   // Seed Flagship 5-step interactive SaaS demo at /d/demo
   const flagshipId = "demo_flagship_01";
+  const defaultOrigin =
+    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+    (process.env.VERCEL ? "https://guyde.jeezlabs.io" : "http://localhost:3103");
   db.prepare(
     `INSERT INTO demos (
       id, slug, title, description, accent_color, show_watermark,
@@ -150,7 +156,7 @@ function seedIfEmpty(db: Database.Database): void {
     "Build your first interactive demo in 2 minutes",
     "Self-host free under AGPL-3.0 or launch on Guyde Cloud Pro for $25/mo flat.",
     "Open Guyde Studio",
-    "http://localhost:3103/studio",
+    `${defaultOrigin}/studio`,
     1,
     now,
     now

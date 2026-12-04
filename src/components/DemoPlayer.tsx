@@ -585,15 +585,24 @@ export function DemoPlayer({
             className={`absolute bottom-3 left-3 z-20 inline-flex h-7 items-center gap-1.5 rounded-md border ${hairline} bg-[#0B0D14]/88 px-2.5 text-[12px] font-normal ${textSecondary} backdrop-blur-sm transition-colors duration-150 hover:border-[rgba(238,240,245,0.18)] hover:${textPrimary}`}
           >
             <svg
-              width="12"
-              height="12"
+              width="14"
+              height="14"
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              className={textMuted}
+              className={textPrimary}
             >
-              <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.75" />
-              <circle cx="12" cy="12" r="2.25" fill="currentColor" />
+              <path
+                d="M11 19A8 8 0 1 1 19 11"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <circle cx="11" cy="11" r="2.5" fill="#38BDF8" />
+              <path
+                d="M14.25 14.25L16.6 22.25L18.4 18.4L22.25 16.6L14.25 14.25Z"
+                fill="currentColor"
+              />
             </svg>
             <span>Made with Guyde</span>
           </Link>

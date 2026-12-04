@@ -11,8 +11,15 @@ export const ALLOWED_IMAGE_MIMES = new Map<string, { ext: string; mime: string }
 export const DEFAULT_MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
 
 export function getUploadDir(): string {
-  const configured = process.env.GUYDE_UPLOAD_DIR || path.join(process.cwd(), "data", "uploads");
-  return path.resolve(configured);
+  const defaultDir = process.env.VERCEL
+    ? path.join("/tmp", "guyde", "uploads")
+    : path.join(process.cwd(), "data", "uploads");
+  const configured = process.env.GUYDE_UPLOAD_DIR || defaultDir;
+  const resolved = path.resolve(configured);
+  if (process.env.VERCEL && !process.env.GUYDE_UPLOAD_DIR) {
+    fs.mkdirSync(resolved, { recursive: true });
+  }
+  return resolved;
 }
 
 export function getMaxUploadBytes(): number {

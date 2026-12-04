@@ -28,5 +28,6 @@ coverage/
 *.log
 npm-debug.log*
 .DS_Store
+.vercel
 *.tsbuildinfo
 next-env.d.ts

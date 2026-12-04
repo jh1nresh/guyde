@@ -46,7 +46,8 @@ Zero external services needed to start:
 For teams that want managed hosting + white-label (remove watermark, custom domains, AI voiceover hooks, lead gate): flat $25/mo Cloud Pro — never per seat.
 
 Try the live demo & star the repo:
-https://github.com/jh1nresh/guyde
+Live demo: https://guyde.jeezlabs.io
+GitHub: https://github.com/jh1nresh/guyde
 
 ---
 
@@ -58,7 +59,7 @@ Show HN: Guyde – Open-source Supademo/Arcade alternative with Chrome capture
 **Body:**
 Hi HN,
 
-I built Guyde (https://github.com/jh1nresh/guyde), an open-source (AGPL-3.0) interactive product demo builder you can self-host in a minute with SQLite or PostgreSQL.
+I built Guyde (https://guyde.jeezlabs.io | https://github.com/jh1nresh/guyde), an open-source (AGPL-3.0) interactive product demo builder you can self-host in a minute with SQLite or PostgreSQL.
 
 Most SaaS interactive demo tools (Supademo at $36/seat/mo, Arcade at $42/seat/mo, Navattic at $500/mo) charge steep per-seat subscriptions for what is fundamentally a great screenshot sequence, smooth pan-and-zoom camera math, crisp tooltips, and step funnel analytics.
 
@@ -93,6 +94,7 @@ I just open-sourced **Guyde** (AGPL-3.0) so you can host unlimited interactive p
 - **Chrome Extension (`/extension`)**: Load unpacked in Chrome, point it at your self-hosted URL + API token, click through any app, and upload the whole captured walkthrough straight to your instance.
 - **Embeddable Player**: Drop in an `<iframe>` or `<script src="https://your-host/embed.js">` anywhere — zero third-party trackers, all step drop-off funnel analytics stay in your own database.
 
+Live Demo: https://guyde.jeezlabs.io
 GitHub: https://github.com/jh1nresh/guyde
 
 Happy to answer any self-hosting, Docker, or architecture questions!
