@@ -180,35 +180,47 @@ docker compose up -d
 
       {/* Scene Hero + Rising Live Interactive Guyde Window */}
       <section className="relative overflow-hidden border-b border-[rgba(238,240,245,0.08)] bg-[#0B0D14]">
-        {/* Full-bleed optical prism scene positioned upper-right, seamlessly blended into Ink Dark */}
+        {/* Stepped frosted-glass browser walkthrough frames anchored right, seamlessly blended into Ink Dark */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[640px] sm:h-[740px] select-none overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[540px] select-none overflow-hidden sm:h-[580px]"
         >
-          <img
-            src="/images/hero-scene.jpg"
-            alt=""
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[74%_26%]"
-          />
-          {/* Left-to-right calm reading bed for left-aligned editorial headline */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, #0B0D14 0%, rgba(11,13,20,0.92) 32%, rgba(11,13,20,0.42) 56%, rgba(11,13,20,0.06) 80%, rgba(11,13,20,0.38) 100%)",
-            }}
-          />
-          {/* Bottom & top seamless fade into #0B0D14 */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(11,13,20,0.38) 0%, rgba(11,13,20,0) 16%, rgba(11,13,20,0.12) 52%, rgba(11,13,20,0.84) 82%, #0B0D14 100%)",
-            }}
-          />
+          <div className="relative mx-auto h-full max-w-[1440px]">
+            <div className="absolute right-0 top-2 h-[540px] w-full max-w-[1000px] sm:top-4 sm:h-[560px] lg:right-6">
+              <img
+                src="/images/hero-scene.jpg"
+                alt="Three stepped dark frosted-glass browser frames connected by an optical sky-blue hotspot step path and click cursor"
+                width={1376}
+                height={768}
+                fetchPriority="high"
+                className="h-full w-full object-cover object-right opacity-20 md:opacity-45 lg:object-center lg:opacity-100"
+              />
+              {/* Left-to-right calm reading bed for left-aligned editorial headline */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(90deg, #0B0D14 0%, rgba(11,13,20,0.92) 20%, rgba(11,13,20,0) 43%)",
+                }}
+              />
+              {/* Right subtle fade for ultrawide screens */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(270deg, #0B0D14 0%, rgba(11,13,20,0) 7%)",
+                }}
+              />
+              {/* Bottom & top seamless fade into #0B0D14 */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, #0B0D14 0%, rgba(11,13,20,0) 10%, rgba(11,13,20,0) 88%, #0B0D14 100%)",
+                }}
+              />
+            </div>
+          </div>
         </div>
 
         <div className="relative mx-auto max-w-[1200px] px-6 pb-20 pt-24 sm:pt-28">
