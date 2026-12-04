@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authenticateRequest } from "@/lib/auth";
-import { createDemo, isSlugTaken } from "@/lib/db";
+import { createDemo } from "@/lib/db";
+import { readJsonBody, requireAuth, resolveNewSlug } from "@/lib/http";
 import { parseAndValidateDataUrl, saveValidatedUpload } from "@/lib/uploads";
-import { importCaptureSchema, slugifyTitle, validateSlug } from "@/lib/validation";
+import { importCaptureSchema } from "@/lib/validation";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -15,26 +15,13 @@ export async function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
-  // Capture import endpoint always requires an explicit API token (Chrome Extension or CI)
-  const auth = authenticateRequest(req, { requireApiTokenOnly: true });
-  if (!auth.authenticated) {
-    return NextResponse.json(
-      { error: auth.error },
-      { status: 401, headers: CORS_HEADERS }
-    );
-  }
+  const denied = requireAuth(req, { requireApiTokenOnly: true, headers: CORS_HEADERS });
+  if (denied) return denied;
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json(
-      { error: "Invalid JSON payload." },
-      { status: 400, headers: CORS_HEADERS }
-    );
-  }
+  const raw = await readJsonBody(req, CORS_HEADERS);
+  if (!raw.ok) return raw.response;
 
-  const parsed = importCaptureSchema.safeParse(body);
+  const parsed = importCaptureSchema.safeParse(raw.data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Validation failed.", details: parsed.error.flatten() },
@@ -43,62 +30,28 @@ export async function POST(req: NextRequest) {
   }
 
   const data = parsed.data;
-
-  // Validate ALL screenshots before persisting any
-  const validatedUploads: Array<{
-    buffer: Buffer;
-    ext: string;
-    step: (typeof data.steps)[number];
-    index: number;
-  }> = [];
-
+  const validatedUploads: Array<{ buffer: Buffer; ext: string; step: (typeof data.steps)[number]; index: number }> = [];
   for (let i = 0; i < data.steps.length; i++) {
-    const step = data.steps[i];
-    const check = parseAndValidateDataUrl(step.screenshotDataUrl);
+    const check = parseAndValidateDataUrl(data.steps[i].screenshotDataUrl);
     if (!check.ok) {
       return NextResponse.json(
         { error: `Step ${i + 1} screenshot invalid: ${check.error}` },
         { status: check.status, headers: CORS_HEADERS }
       );
     }
-    validatedUploads.push({ buffer: check.buffer, ext: check.ext, step, index: i });
+    validatedUploads.push({ buffer: check.buffer, ext: check.ext, step: data.steps[i], index: i });
   }
 
-  let finalSlug: string;
-  if (data.slug && data.slug.trim()) {
-    const slugCheck = validateSlug(data.slug);
-    if (!slugCheck.ok) {
-      return NextResponse.json({ error: slugCheck.error }, { status: 400, headers: CORS_HEADERS });
-    }
-    if (isSlugTaken(slugCheck.slug)) {
-      return NextResponse.json(
-        { error: `Slug "${slugCheck.slug}" is already taken.` },
-        { status: 409, headers: CORS_HEADERS }
-      );
-    }
-    finalSlug = slugCheck.slug;
-  } else {
-    const base = slugifyTitle(data.title);
-    let candidate = base;
-    let suffix = 2;
-    while (isSlugTaken(candidate)) {
-      candidate = `${base.slice(0, 56)}-${suffix++}`;
-    }
-    finalSlug = candidate;
-  }
+  const slugRes = resolveNewSlug(data.slug, data.title, CORS_HEADERS);
+  if (!slugRes.ok) return slugRes.response;
 
   const savedSteps = validatedUploads.map(({ buffer, ext, step, index }) => {
     const saved = saveValidatedUpload({ buffer, ext });
-    const derivedTitle =
-      step.title ||
-      (step.elementLabel ? `Click "${step.elementLabel}"` : `Step ${index + 1}`);
-    const derivedDesc =
-      step.description ||
-      (step.pageUrl ? `Captured on ${step.pageUrl}` : "Click the highlighted target to continue.");
-
+    const title = step.title || (step.elementLabel ? `Click "${step.elementLabel}"` : `Step ${index + 1}`);
+    const description = step.description || (step.pageUrl ? `Captured on ${step.pageUrl}` : "Click the highlighted target to continue.");
     return {
-      title: derivedTitle.slice(0, 120),
-      description: derivedDesc.slice(0, 500),
+      title: title.slice(0, 120),
+      description: description.slice(0, 500),
       image_url: saved.url,
       hotspot_x: step.hotspot_x,
       hotspot_y: step.hotspot_y,
@@ -109,7 +62,7 @@ export async function POST(req: NextRequest) {
   });
 
   const demo = createDemo({
-    slug: finalSlug,
+    slug: slugRes.slug,
     title: data.title,
     description: data.description,
     accent_color: data.accent_color,
@@ -121,11 +74,7 @@ export async function POST(req: NextRequest) {
   });
 
   return NextResponse.json(
-    {
-      demo,
-      studioUrl: `/studio/${demo.id}`,
-      playerUrl: `/d/${demo.slug}`,
-    },
+    { demo, studioUrl: `/studio/${demo.id}`, playerUrl: `/d/${demo.slug}` },
     { status: 201, headers: CORS_HEADERS }
   );
 }

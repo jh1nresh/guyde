@@ -4,20 +4,12 @@ import { resolveEnterpriseEntitlements } from "@ee/index";
 
 export async function GET() {
   try {
-    const db = getDb();
-    db.prepare("SELECT 1").get();
-    const ee = resolveEnterpriseEntitlements();
+    getDb().prepare("SELECT 1").get();
     return NextResponse.json({
-      ok: true,
-      service: "guyde",
-      storage: "sqlite",
-      edition: ee.tier,
-      timestamp: new Date().toISOString(),
+      ok: true, service: "guyde", storage: "sqlite",
+      edition: resolveEnterpriseEntitlements().tier, timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    return NextResponse.json(
-      { ok: false, error: err instanceof Error ? err.message : "Database error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ ok: false, error: err instanceof Error ? err.message : "Database error" }, { status: 500 });
   }
 }

@@ -117,41 +117,19 @@ window.Guyde.openModal("demo");
 
 ---
 
-## Environment Variables
+## Configuration & Open-Core (`ee/`)
 
-| Variable | Default | Description |
-| :--- | :--- | :--- |
-| `PORT` | `3103` | HTTP port for Next.js server |
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3103` | Public origin used in embed snippets & links |
-| `GUYDE_DB_PATH` | `./data/guyde.db` (`/tmp/guyde/guyde.db` on Vercel) | Path to SQLite database file |
-| `GUYDE_UPLOAD_DIR` | `./data/uploads` (`/tmp/guyde/uploads` on Vercel) | Local directory for validated screenshot uploads |
-| `GUYDE_API_TOKEN` | — | Static Bearer token for Chrome Extension & API mutations |
-| `GUYDE_SESSION_SECRET` | — | HMAC signing secret for Studio session cookies |
-| `GUYDE_STUDIO_PASSWORD` | _(empty)_ | Optional password gate for `/studio` |
-| `GUYDE_MAX_UPLOAD_BYTES` | `8388608` (8MB) | Max upload byte limit per screenshot |
-| `GUYDE_LICENSE_KEY` | _(empty)_ | Commercial Cloud Pro / Enterprise key (`ee/`) |
+See [`.env.example`](./.env.example) for all environment variables (`PORT`, `NEXT_PUBLIC_APP_URL`, `GUYDE_DB_PATH`, `GUYDE_UPLOAD_DIR`, `GUYDE_API_TOKEN`, `GUYDE_SESSION_SECRET`, `GUYDE_STUDIO_PASSWORD`, `GUYDE_MAX_UPLOAD_BYTES`, `GUYDE_LICENSE_KEY`). On Vercel, SQLite and uploads default to `/tmp/guyde/`.
 
----
+Guyde Core (`src/`, `extension/`, `db/`) is licensed under **AGPL-3.0**. Commercial Cloud Pro ($25/mo flat) and Enterprise unlocks (watermark removal, custom domains, AI voiceover hooks, lead-capture gate, team RBAC) live behind [`ee/`](./ee/README.md).
 
-## Open-Core Architecture (`ee/`)
-
-Guyde Core (`src/`, `extension/`, `db/`) is licensed under **AGPL-3.0**.
-Commercial Cloud Pro ($25/mo flat workspace) and Enterprise features live behind a clean entitlement boundary in `ee/`:
-
-- Remove `Made with Guyde` viral player badge
-- Custom domains (`demos.yourdomain.com`)
-- AI voiceover narration hooks (`ee/voiceover.ts`)
-- Lead-capture email gate before step N (`ee/lead-gate.ts`)
-- Team workspaces & RBAC
-
----
-
-## Development & Tests
+## Development & Verification
 
 ```bash
 npm run typecheck   # tsc --noEmit
-npm test            # Vitest unit, security, invariant & API integration tests
-npm run build       # Production Next.js standalone build
+npm test            # Vitest unit, property, invariant & API integration tests
+npm run build       # Production Next.js build
+node scripts/bench.mjs # Hot-path SQLite & analytics benchmark
 ```
 
 ## License

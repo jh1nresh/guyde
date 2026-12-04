@@ -1,51 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { authenticateRequest, generateApiToken } from "@/lib/auth";
+import { generateApiToken } from "@/lib/auth";
 import { createApiTokenRecord, listApiTokens } from "@/lib/db";
+import { requireAuth } from "@/lib/http";
 
 const createTokenSchema = z.object({
   name: z.string().trim().min(1).max(80).default("Chrome Extension"),
 });
 
 export async function GET(req: NextRequest) {
-  const auth = authenticateRequest(req);
-  if (!auth.authenticated) {
-    return NextResponse.json({ error: auth.error }, { status: 401 });
-  }
-  const tokens = listApiTokens();
-  return NextResponse.json({ tokens });
+  const denied = requireAuth(req);
+  if (denied) return denied;
+  return NextResponse.json({ tokens: listApiTokens() });
 }
 
 export async function POST(req: NextRequest) {
-  const auth = authenticateRequest(req);
-  if (!auth.authenticated) {
-    return NextResponse.json({ error: auth.error }, { status: 401 });
-  }
+  const denied = requireAuth(req);
+  if (denied) return denied;
 
   let body: unknown = {};
-  try {
-    body = await req.json();
-  } catch {
-    body = {};
-  }
+  try { body = await req.json(); } catch { body = {}; }
 
   const parsed = createTokenSchema.safeParse(body);
-  if (!parsed.success) {
-    return NextResponse.json({ error: "Invalid token name." }, { status: 400 });
-  }
+  if (!parsed.success) return NextResponse.json({ error: "Invalid token name." }, { status: 400 });
 
   const { rawToken, tokenHash, tokenPrefix } = generateApiToken();
-  const record = createApiTokenRecord({
-    name: parsed.data.name,
-    tokenHash,
-    tokenPrefix,
-  });
-
-  return NextResponse.json(
-    {
-      token: record,
-      rawToken, // Shown once at creation time
-    },
-    { status: 201 }
-  );
+  const token = createApiTokenRecord({ name: parsed.data.name, tokenHash, tokenPrefix });
+  return NextResponse.json({ token, rawToken }, { status: 201 });
 }

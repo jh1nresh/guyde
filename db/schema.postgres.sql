@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS demos (
 CREATE TABLE IF NOT EXISTS steps (
   id TEXT PRIMARY KEY,
   demo_id TEXT NOT NULL REFERENCES demos(id) ON DELETE CASCADE,
-  position INTEGER NOT NULL,
+  position INTEGER NOT NULL CHECK (position >= 0),
   title TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   image_url TEXT NOT NULL,
@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS analytics_events (
 
 CREATE INDEX IF NOT EXISTS idx_analytics_demo_created ON analytics_events(demo_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_analytics_demo_session ON analytics_events(demo_id, session_id, event_type);
+CREATE INDEX IF NOT EXISTS idx_analytics_funnel ON analytics_events(demo_id, step_index, event_type, session_id);
 
 CREATE TABLE IF NOT EXISTS api_tokens (
   id TEXT PRIMARY KEY,
